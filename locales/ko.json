@@ -1,75 +1,89 @@
 {
-  "name": "이미지 검색 및 컴퓨터 비전 (Image & Vision)",
-  "description": "화면 템플릿 매칭, 다점 색상 검색, 픽셀 색상 추출, 이미지 자르기, 윤곽선 분석 기능을 제공합니다",
-  "group": "이미지 및 컴퓨터 비전",
+  "name": "이미지 찾기 및 컴퓨터 비전 (Image & Vision)",
+  "description": "화면 템플릿 매칭, 다점 색상 검출, 자세 추종, 서브픽셀 엣지, 치수 측정, 테이블 격자 검출 및 이미지 비교 기능 제공",
+  "group": "이미지 처리",
   "actions": {
+    "BarcodeRecognition": {
+      "display_name": "고정밀 바코드/QR 코드 인식 (BarcodeRecognition)",
+      "description": "산업용 rxing 디코딩 엔진으로 이미지 또는 화면상의 QR 코드 및 1D 바코드 인식 (손상/기울어짐 지원)"
+    },
     "BlobAnalysis": {
-      "display_name": "연결 영역 및 블롭 분석",
-      "description": "이미지 내의 독립된 블록을 분석하여 크기, 위치 및 개수를 계산합니다"
+      "display_name": "블롭 및 연결 객체 분석 (BlobAnalysis)",
+      "description": "독립된 그래픽 영역을 분석하여 면적, 중심점, 바운딩 박스 및 개수 계산 (자세 추종 지원)"
     },
-    "CropImage": {
-      "display_name": "이미지 자르기",
-      "description": "이미지에서 지정된 직사각형 영역을 잘라내어 새 이미지를 생성합니다"
+    "CalibrationMatrix": {
+      "display_name": "카메라 캘리브레이션 행렬 (CalibrationMatrix)",
+      "description": "물리적 비율(mm/pixel) 및 렌즈 왜곡 매개변수를 포함하는 구조화된 캘리브레이션 행렬 생성"
     },
-    "CvtColor": {
-      "display_name": "색상 공간 변환",
-      "description": "이미지의 색상 모드(흑백 그레이스케일, HSV, RGB 등)를 변환합니다"
+    "DetectEdge": {
+      "display_name": "엣지 검출 및 윤곽선 추출 (DetectEdge)",
+      "description": "Canny 임계값, 0.05px 서브픽셀 보간 및 기하학적 윤곽선 추적을 지원하는 고정밀 엣지 채널"
     },
     "FindColor": {
-      "display_name": "영역 색상 검색 및 위치 확인",
-      "description": "화면이나 이미지에서 지정된 색상의 픽셀 또는 색상 블록 좌표를 찾습니다"
+      "display_name": "색상 검색 및 색상 감지 (FindColor)",
+      "description": "지정 색상 픽셀 좌표, 색상 블록 중심점, 다점 색상 위상 검출 및 픽셀 색상 검증"
     },
-    "FindContours": {
-      "display_name": "윤곽선 추출 및 필터링",
-      "description": "이진화 이미지에서 객체 외곽선을 추출하고 중심 좌표 및 크기를 계산합니다"
-    },
-    "FindMultiColor": {
-      "display_name": "다중 앵커 포인트 색상 검색",
-      "description": "여러 고정 상대 위치의 색상 포인트를 대조하여 대상을 매우 정확하게 찾습니다"
-    },
-    "GetPixelColor": {
-      "display_name": "픽셀 색상 추출 및 판정",
-      "description": "지정된 좌표의 RGB 색상 값을 추출하여 버튼이나 인디케이터 상태를 판단합니다"
-    },
-    "ImageBlur": {
-      "display_name": "이미지 블러 및 노이즈 제거",
-      "description": "가우시안 블러 등으로 이미지 노이즈를 완화하고 매끄럽게 처리합니다"
+    "FindShape": {
+      "display_name": "도형 모양 인식 및 위치 검출 (FindShape)",
+      "description": "허프 공간 및 위상 기하 분류를 기반으로 원, 직선, 사각형, 다각형을 정밀 인식"
     },
     "ImageComparison": {
-      "display_name": "이미지 비교 및 변경 분석",
-      "description": "두 이미지를 대조하여 유사도 백분율을 계산하고 변경된 영역을 표시합니다"
+      "display_name": "이미지 비교 및 차이 분석 (ImageComparison)",
+      "description": "두 이미지를 비교하여 유사도 비율을 계산하고 변경된 영역 하이라이트 표시"
     },
-    "ImageInRange": {
-      "display_name": "색상 범위 마스크 추출",
-      "description": "색상 임계값을 지정하여 해당 범위의 픽셀만 마스크 이미지로 추출합니다"
-    },
-    "ImageMorphology": {
-      "display_name": "형태학(Morphology) 연산",
-      "description": "팽창, 침식, 열림, 닫힘 연산을 수행하여 노이즈를 제거하거나 구멍을 메웁니다"
-    },
-    "ImageRotate": {
-      "display_name": "이미지 회전 및 뒤집기",
-      "description": "임의의 각도로 이미지를 회전하거나 수평/수직으로 반전합니다"
-    },
-    "ImageThreshold": {
-      "display_name": "이미지 이진화(Binarization) 처리",
-      "description": "Otsu 알고리즘 또는 적응형 임계값으로 이미지를 흑백 이진화 처리합니다"
+    "ImagePreprocess": {
+      "display_name": "적응형 이미지 전처리 파이프라인 (ImagePreprocess)",
+      "description": "색상 필터링, 그레이스케일 변환, 노이즈 제거, 이진화, 형태학적 연산을 체인 형태로 수행",
+      "presets": {
+        "defect_guided_filter": "고주파 결함 추출 (가이드 필터 차분)",
+        "flexible_fabric_illumination_norm": "유연 직물 물결 그림자 및 비네팅 제거 (피라미드 플랫필드+타일 정규화)",
+        "flat_field_vignetting_correction": "광학 렌즈 주변부 비네팅 균일 보정 (피라미드 플랫필드)",
+        "smooth_gaussian_blur": "매끄러운 윤곽선 추출 (가우시안 블러)",
+        "hole_diff_morphology": "어두운 반점 및 구멍 감지 (형태학 차분)",
+        "specular_structure_tensor": "반사 표면 가장자리 추출 (구조 텐서)",
+        "sparse_low_rank_rpca": "미세 고주파 결함 추출 (저순위 희소 분해)",
+        "custom": "사용자 정의"
+      }
     },
     "MatchTemplate": {
-      "display_name": "템플릿 매칭(이미지 찾기)",
-      "description": "화면이나 큰 이미지에서 지정된 템플릿 이미지를 찾아 좌표를 반환합니다"
+      "display_name": "템플릿 매칭 (MatchTemplate)",
+      "description": "NCC 알고리즘, Alpha 투명 마스크, 다중 스케일 DPI 및 자세 추종을 지원하는 화면 서치"
     },
-    "ResizeImage": {
-      "display_name": "이미지 크기 조절",
-      "description": "지정된 해상도 또는 비율로 이미지 크기를 확대하거나 축소합니다"
-    },
-    "ShapeRecognition": {
-      "display_name": "기하 형상 인식 및 매칭",
-      "description": "원, 사각형, 삼각형 등의 기하학적 형태를 자동으로 인식하고 분류합니다"
+    "MeasureDimension": {
+      "display_name": "치수 및 공차 측정 (MeasureDimension)",
+      "description": "거리, 각도, 진원도 공차를 정밀 측정하고 ㎜ 단위 변환 및 OK/NG 판정 수행"
     },
     "TableGridDetect": {
-      "display_name": "표 그리드 감지 및 셀 분할",
-      "description": "이미지 내 가로/세로 격자선을 감지하여 개별 셀 영역으로 분할합니다"
+      "display_name": "테이블 격자 검출 및 셀 분할 (TableGridDetect)",
+      "description": "형태학적 연산을 사용하여 OCR 없이 이미지 내의 테이블 격자선 및 셀 영역 분할"
+    },
+    "CropImage": {
+      "display_name": "이미지 자르기 (CropImage)",
+      "description": "지정된 ROI 좌표 또는 중앙 앵커 기반 정밀 이미지 자르기 및 경계 보호와 자세 추종"
+    },
+    "ResizeImage": {
+      "display_name": "이미지 크기 조절 (ResizeImage)",
+      "description": "해상도 및 비율 스케일 조절, 가로세로 비율 유지 및 바이리니어/인접/Lanczos3 보간"
+    },
+    "RotateImage": {
+      "display_name": "회전 및 반전 (RotateImage)",
+      "description": "직교 회전(0°, 90°, 180°, 270°) 및 수평/수직 대칭 반전"
+    },
+    "UndistortImage": {
+      "display_name": "렌즈 왜곡 보정 (UndistortImage)",
+      "description": "카메라 캘리브레이션 행렬 및 왜곡 매개변수를 기반으로 렌즈 왜곡 현상 제거"
+    },
+    "RibbonUnroll": {
+      "display_name": "곡선 리본 전개 (RibbonUnroll)",
+      "description": "구조 텐서 에너지장을 기반으로 굴곡진 봉제선/접착 궤적을 추적하고 호 길이에 따라 엄격하게 등거리 평면 직사각형으로 전개"
+    },
+    "HomographyWarp": {
+      "display_name": "호모그래피 투시 재투영 (HomographyWarp)",
+      "description": "Hartley 정규화 DLT 및 3x3 호모그래피 행렬을 사용하여 보조 시점 이미지를 서브픽셀 정밀도로 정렬 및 재표본화합니다"
+    },
+    "CrossViewCheck": {
+      "display_name": "다각도 교차 검증 (CrossViewCheck)",
+      "description": "단방향 반사광 및 그림자를 물리적 구조 결함과 분리 판정하여 묵시적 통과 및 미검출 방지 안전망을 제공합니다"
     }
   }
 }

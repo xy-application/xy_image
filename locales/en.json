@@ -1,75 +1,89 @@
 {
-  "name": "Image Finding & Computer Vision (Image & Vision)",
-  "description": "Provides screen template matching, multi-point color finding, pixel extraction, image cropping, and contour analysis",
+  "name": "Image Finding & Vision (Image & Vision)",
+  "description": "Provides screen template matching, multi-point color finding, fixture tracking, subpixel edge detection, dimension metrology, table grid segmentation, and image comparison",
   "group": "Image & Vision",
   "actions": {
+    "BarcodeRecognition": {
+      "display_name": "Barcode & QR Code Recognition (BarcodeRecognition)",
+      "description": "Recognize 1D barcodes and QR codes from images or screen using industrial-grade rxing engine even under small size, blur, or tilt"
+    },
     "BlobAnalysis": {
-      "display_name": "Blob & Connected Component Analysis",
-      "description": "Analyze isolated graphical blobs, computing area, bounding box, and count"
+      "display_name": "Blob & Connected Component Analysis (BlobAnalysis)",
+      "description": "Analyze isolated graphical blobs, computing area, centroid, bounding box, and count for target counting and defect inspection"
     },
-    "CropImage": {
-      "display_name": "Crop Image",
-      "description": "Crop a designated rectangular region from an image into a new sub-image"
+    "CalibrationMatrix": {
+      "display_name": "Camera Calibration Matrix (CalibrationMatrix)",
+      "description": "Solve and generate camera intrinsic calibration matrix containing scale (mm/pixel) and lens distortion parameters"
     },
-    "CvtColor": {
-      "display_name": "Convert Color Space",
-      "description": "Convert image color format (e.g. RGB to Grayscale, BGR, HSV)"
+    "DetectEdge": {
+      "display_name": "Edge Detection & Contour Extraction (DetectEdge)",
+      "description": "High-precision edge channel supporting Canny hysteresis, 0.05px subpixel derivative interpolation, and geometric contour tracking"
     },
     "FindColor": {
-      "display_name": "Find Color / Color Block",
-      "description": "Locate pixel coordinates matching specified color or color range"
+      "display_name": "Find Color & Color Perception (FindColor)",
+      "description": "Locate pixel coordinates or color blocks matching target color, multi-point color topology, or pixel color verification"
     },
-    "FindContours": {
-      "display_name": "Find & Filter Contours",
-      "description": "Extract object boundary contours from binary images, calculating area and centroid"
-    },
-    "FindMultiColor": {
-      "display_name": "Multi-Point Color Finding",
-      "description": "Accurately locate targets by matching multiple relative color anchor points"
-    },
-    "GetPixelColor": {
-      "display_name": "Get Pixel Color",
-      "description": "Retrieve the RGB color value of a specific coordinate to check button or status indicators"
-    },
-    "ImageBlur": {
-      "display_name": "Image Blur & Denoise",
-      "description": "Apply Gaussian or box blur to smooth out noise and artifacts"
+    "FindShape": {
+      "display_name": "Shape Recognition & Location (FindShape)",
+      "description": "Identify circles, lines, rectangles, and polygons using Hough space and topological classification with centroid and bounding rect"
     },
     "ImageComparison": {
-      "display_name": "Image Comparison & Diff",
-      "description": "Compare two images, calculate similarity percentage, and highlight changed regions"
+      "display_name": "Image Comparison & Diff Analysis (ImageComparison)",
+      "description": "Compare two images, calculate visual similarity percentage, and highlight diff areas with red overlay"
     },
-    "ImageInRange": {
-      "display_name": "Color Range Mask Extraction",
-      "description": "Extract binary mask isolating pixels falling within specific lower/upper color thresholds"
-    },
-    "ImageMorphology": {
-      "display_name": "Morphological Operations",
-      "description": "Perform dilation, erosion, opening, or closing to connect gaps or remove noise"
-    },
-    "ImageRotate": {
-      "display_name": "Rotate & Flip Image",
-      "description": "Rotate image by arbitrary angle or perform horizontal/vertical flips"
-    },
-    "ImageThreshold": {
-      "display_name": "Image Thresholding & Binarization",
-      "description": "Convert image to pure black/white binary image using Otsu or adaptive thresholding"
+    "ImagePreprocess": {
+      "display_name": "Adaptive Image Preprocessing Pipeline (ImagePreprocess)",
+      "description": "Single node chain pipeline combining color filtering, grayscale conversion, blur denoise, smart binarization, and morphology",
+      "presets": {
+        "defect_guided_filter": "High-Frequency Defect Extraction (Guided Filter)",
+        "flexible_fabric_illumination_norm": "Flexible Fabric Wave Shadow & Vignetting Removal (Pyramid Flat-Field + Tile Norm)",
+        "flat_field_vignetting_correction": "Lens Vignetting Flat-Field Balancing Correction (Pyramid Flat-Field)",
+        "smooth_gaussian_blur": "Smooth Contour Extraction (Gaussian Blur)",
+        "hole_diff_morphology": "Dark Spot & Hole Detection (Morphological Diff)",
+        "specular_structure_tensor": "Specular Surface Edge Extraction (Structure Tensor)",
+        "sparse_low_rank_rpca": "High-Frequency Flaw Extraction (RPCA)",
+        "custom": "Custom"
+      }
     },
     "MatchTemplate": {
-      "display_name": "Template Matching (Find Image)",
-      "description": "Search for a sub-image template within screen or larger image by correlation matching"
+      "display_name": "Template Matching (MatchTemplate)",
+      "description": "Search for sub-image template in target image or screen using NCC algorithm with Alpha mask, multi-scale DPI, and fixture tracking"
     },
-    "ResizeImage": {
-      "display_name": "Resize Image",
-      "description": "Scale image dimensions by absolute width/height or proportional ratio"
-    },
-    "ShapeRecognition": {
-      "display_name": "Shape Recognition & Matching",
-      "description": "Automatically detect geometric shapes (circles, rectangles, triangles, polygons)"
+    "MeasureDimension": {
+      "display_name": "Dimension & Tolerance Measurement (MeasureDimension)",
+      "description": "Measure point-line distance, angle, and circularity, converting to physical millimeters with OK/NG tolerance testing"
     },
     "TableGridDetect": {
-      "display_name": "Table Grid & Cell Detection",
-      "description": "Detect horizontal/vertical lines and grid structure in images to segment cells"
+      "display_name": "Table Grid & Cell Detection (TableGridDetect)",
+      "description": "Detect horizontal/vertical grid lines using morphological run filters to segment table cells without OCR"
+    },
+    "CropImage": {
+      "display_name": "Image Cropping (CropImage)",
+      "description": "Precise ROI image cropping with boundary protection clamping and optional fixture origin pose tracking"
+    },
+    "ResizeImage": {
+      "display_name": "Image Resizing (ResizeImage)",
+      "description": "Resize image resolution or scale factor with Bilinear, Nearest, or Lanczos3 resampling and aspect ratio lock"
+    },
+    "RotateImage": {
+      "display_name": "Rotation & Mirroring (RotateImage)",
+      "description": "Orthogonal image rotation (0°, 90°, 180°, 270°) and horizontal or vertical mirroring"
+    },
+    "UndistortImage": {
+      "display_name": "Lens Distortion Correction (UndistortImage)",
+      "description": "Remove camera lens distortion and perform bilinear resampling based on camera intrinsic calibration matrix"
+    },
+    "RibbonUnroll": {
+      "display_name": "Ribbon Unroll & Spline Flattening (RibbonUnroll)",
+      "description": "Trace curved seam or glue trajectories using structure tensor energy fields and unroll along arc-length strictly equidistant into flat rectangular ribbons"
+    },
+    "HomographyWarp": {
+      "display_name": "Homography Perspective Reprojection (HomographyWarp)",
+      "description": "Subpixel perspective resampling and alignment using Hartley-normalized DLT and 3x3 Homography matrix with valid mask generation"
+    },
+    "CrossViewCheck": {
+      "display_name": "Cross-View Parallax Verification (CrossViewCheck)",
+      "description": "Decouple photometric highlights/shadows from structural defects across views with asymmetric zero-leakage safety controls"
     }
   }
 }

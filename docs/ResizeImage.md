@@ -1,21 +1,22 @@
-# 图像尺寸缩放 (ResizeImage)
+# 图像缩放 (ResizeImage)
 
 ## 1. 功能概述
-对图像进行缩放放大或缩小，支持按目标像素分辨率（Dimensions）或缩放系数（Scale Factor）。
+对图像分辨率或比例因子进行按需放缩，支持保持长宽比与双线性（Bilinear）、近邻（Nearest）及 Lanczos3 重采样算法。
 
-## 2. 核心特性
-- **等比例保持**：可开启 `keep_aspect_ratio`，以最大内接比例缩放，防止图像扭曲形变。
-- **高质量插值**：采用 Lanczos3 / Triangle 双线性平滑重采样，保证图像缩放后的文字边缘清晰度。
-
-## 3. 参数说明
+## 2. 参数说明
 
 | 属性名称 | 参数类型 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- |
-| `image` | `MixedType` | - | 源图像 |
-| `size` | `MixedType` | `"800, 600"` | 目标尺寸（`'w, h'` 或缩放比 `'0.5'`） |
-| `mode` | `MixedType` | `"dimensions"` | 缩放模式：`dimensions`（指定像素宽高）或 `scale`（指定倍率） |
-| `keep_aspect_ratio` | `MixedType` | `1` | 是否保持原始宽高比（`1` 是，`0` 否） |
-| `output_path` | `MixedType` | `""` | 可选保存路径，留空返回内存图像 |
+| `image` | `Path` | `""` | 输入图像路径或变量 |
+| `resize_mode` | `String` | `"Dimensions"` | 缩放模式：`Dimensions` 按绝对尺寸 / `Scale` 按比例因子 |
+| `target_size` | `Size` | `"800, 600"` | 目标尺寸 `宽, 高` 或浮点比例因子（如 `0.5`） |
+| `keep_aspect_ratio` | `Boolean` | `"false"` | 是否锁定长宽比 |
+| `interpolation` | `String` | `"Bilinear"` | 重采样插值算法：`Bilinear` / `Nearest` / `Lanczos3` |
 
-## 4. 输出
-- 返回缩放后的图像对象 `Image`。
+## 3. Output Variables
+
+| 变量名称 | 数据类型 | 说明 |
+| :--- | :--- | :--- |
+| `last_vision_status` | `Boolean` | 图像缩放动作是否成功执行（`true` / `false`） |
+| `last_vision_image` | `Image` | 缩放后的输出图像 |
+| `last_vision_elapsed_ms` | `Real` | 缩放算法耗时（ms） |

@@ -1,11 +1,164 @@
 {
   "plugin_id": "xy_image",
   "name": "找图与图像识别 (Image & Vision)",
-  "version": "0.51.0",
+  "version": "0.56.0",
   "group": "Image",
   "group_icon": "🖼",
   "description": "提供屏幕找图、多点找色、提取像素颜色、图片裁剪旋转、表格网格分割与图像相似度比对等功能",
   "actions": [
+    {
+      "tag": "BarcodeRecognition",
+      "display_name": "增强型条码二维码识别 (BarcodeRecognition)",
+      "icon": "📷",
+      "platforms": "All",
+      "description": "基于 rxing 工业级解码引擎，解决小面积、倾斜形变与模糊场景下的条码与二维码读取分析",
+      "keywords": [
+        "barcode",
+        "qr",
+        "qrcode",
+        "条形码",
+        "二维码",
+        "扫码识别"
+      ],
+      "fields": [
+        {
+          "name": "image",
+          "display_name": "输入图像",
+          "intrinsic_type": "Path",
+          "group": "输入图像",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "包含条形码/二维码的图片路径，留空默认对当前屏幕截屏"
+        },
+        {
+          "name": "barcode_format",
+          "display_name": "目标格式",
+          "intrinsic_type": "Enum",
+          "required": true,
+          "group": "识别控制",
+          "default_type": "Enum",
+          "enum_type": "BarcodeFormat",
+          "default_value": "auto",
+          "presets": [
+            "auto",
+            "qr_code",
+            "code_128",
+            "ean_13",
+            "data_matrix"
+          ],
+          "description": "目标条码格式 (默认 auto 自动判断)"
+        },
+        {
+          "name": "high_precision",
+          "display_name": "超分定位增强",
+          "intrinsic_type": "Boolean",
+          "group": "识别控制",
+          "default_type": "boolean",
+          "default_value": "true",
+          "presets": [
+            "true",
+            "false"
+          ],
+          "description": "是否开启高精度条码定位增强"
+        },
+        {
+          "name": "timeout_ms",
+          "display_name": "超时时间 (ms)",
+          "intrinsic_type": "Integer",
+          "group": "超时与轮询",
+          "is_advanced": true,
+          "default_type": "number",
+          "default_value": "0",
+          "presets": [
+            "0",
+            "1000",
+            "3000",
+            "5000"
+          ],
+          "description": "最长允许查找超时毫秒数 (0 为不等待，识别一次后退出)"
+        },
+        {
+          "name": "interval_ms",
+          "display_name": "轮询间隔 (ms)",
+          "intrinsic_type": "Integer",
+          "group": "超时与轮询",
+          "is_advanced": true,
+          "default_type": "number",
+          "default_value": "100",
+          "presets": [
+            "50",
+            "100",
+            "200"
+          ],
+          "description": "超时重试匹配间隔毫秒数"
+        }
+      ],
+      "output_type": "string",
+      "output_variables": [
+        {
+          "name": "last_vision_status",
+          "type": "boolean",
+          "description": "条码/二维码识别是否成功 (true/false)"
+        },
+        {
+          "name": "last_vision_elapsed_ms",
+          "type": "real",
+          "description": "解码算法执行耗时 (ms)"
+        },
+        {
+          "name": "last_vision_point",
+          "type": "Point",
+          "description": "识别条码的中心点坐标"
+        },
+        {
+          "name": "last_vision_rect",
+          "type": "Rect",
+          "description": "识别条码的外接矩形"
+        },
+        {
+          "name": "barcode_text",
+          "type": "string",
+          "description": "解码得到的条码内容字符串"
+        },
+        {
+          "name": "barcode_format",
+          "type": "string",
+          "description": "识别到的条码格式类型"
+        }
+      ],
+      "aliases": [
+        "条码二维码识别",
+        "扫码识别",
+        "倾斜条码读取",
+        "二维码扫描",
+        "识别条形码",
+        "條碼二維碼識別",
+        "掃碼識別",
+        "傾斜條碼讀取",
+        "二維碼掃描",
+        "識別條形碼",
+        "barcode recognition",
+        "qr code scanner",
+        "read barcode",
+        "scan qr code",
+        "cnn barcode detection",
+        "バーコード認識",
+        "QRコード読み取り",
+        "バーコードスキャナ",
+        "高精度スキャン",
+        "바코드 인식",
+        "QR 코드 리더",
+        "바코드 스캔",
+        "고정밀 스캐너",
+        "Barcode-Erkennung",
+        "QR-Code scannen",
+        "Strichcode lesen",
+        "reconnaissance de code-barres",
+        "scanner de code QR",
+        "lecture de code-barres"
+      ]
+    },
     {
       "tag": "BlobAnalysis",
       "display_name": "连通域与斑点分析 (BlobAnalysis)",
@@ -20,14 +173,16 @@
         "计数",
         "面积统计",
         "质心定位",
-        "工业缺陷"
+        "工业缺陷",
+        "fixture"
       ],
       "fields": [
         {
           "name": "image",
-          "display_name": "源二值图像",
-          "intrinsic_type": "FilePicker",
-          "default_type": "string",
+          "display_name": "源图像路径或变量",
+          "intrinsic_type": "Path",
+          "group": "输入图像",
+          "default_type": "Path",
           "default_value": "",
           "presets": [],
           "description": "二值图像路径或变量"
@@ -35,8 +190,10 @@
         {
           "name": "connectivity",
           "display_name": "连通邻域 (4 或 8)",
-          "intrinsic_type": "number",
-          "default_type": "number",
+          "intrinsic_type": "Number",
+          "required": true,
+          "group": "连通域规则",
+          "default_type": "Number",
           "default_value": "8",
           "presets": [
             "4",
@@ -47,8 +204,10 @@
         {
           "name": "min_area",
           "display_name": "最小斑点面积",
-          "intrinsic_type": "number",
-          "default_type": "number",
+          "intrinsic_type": "Integer",
+          "required": true,
+          "group": "面积过滤",
+          "default_type": "Number",
           "default_value": "10",
           "presets": [
             "5",
@@ -60,148 +219,449 @@
         {
           "name": "max_area",
           "display_name": "最大斑点面积",
-          "intrinsic_type": "number",
-          "default_type": "number",
+          "intrinsic_type": "Integer",
+          "required": true,
+          "group": "面积过滤",
+          "default_type": "Number",
           "default_value": "1000000",
           "presets": [
             "10000",
             "1000000"
           ],
           "description": "最大允许斑点面积"
+        },
+        {
+          "name": "padding_px",
+          "display_name": "切片外扩内边距 (padding_px)",
+          "intrinsic_type": "Integer",
+          "group": "切片导出",
+          "is_advanced": true,
+          "default_type": "Number",
+          "default_value": "0",
+          "presets": [
+            "0",
+            "8",
+            "16",
+            "32"
+          ],
+          "description": "连通域外接矩形向外扩充像素量"
+        },
+        {
+          "name": "patch_size",
+          "display_name": "切片固定尺寸 (patch_size)",
+          "intrinsic_type": "Integer",
+          "group": "切片导出",
+          "is_advanced": true,
+          "default_type": "Number",
+          "default_value": "0",
+          "presets": [
+            "0",
+            "64",
+            "128",
+            "256"
+          ],
+          "description": "切片最小尺寸 (0 为不限制)"
+        },
+        {
+          "name": "max_patches",
+          "display_name": "最大切片数量上限 (max_patches)",
+          "intrinsic_type": "Integer",
+          "group": "切片导出",
+          "is_advanced": true,
+          "default_type": "Number",
+          "default_value": "0",
+          "presets": [
+            "0",
+            "10",
+            "50",
+            "100"
+          ],
+          "description": "允许输出的 Patch 数量上限 (0 为不限制)"
         }
       ],
-      "output_type": "Point"
+      "output_type": "Point",
+      "output_variables": [
+        {
+          "name": "last_vision_status",
+          "type": "boolean",
+          "description": "斑点分析是否成功且存在有效目标 (true/false)"
+        },
+        {
+          "name": "last_vision_point",
+          "type": "Point",
+          "description": "主斑点质心坐标"
+        },
+        {
+          "name": "last_vision_points",
+          "type": "List<Point>",
+          "description": "所有斑点质心坐标列表"
+        },
+        {
+          "name": "last_vision_rect",
+          "type": "Rect",
+          "description": "主斑点外接矩形"
+        },
+        {
+          "name": "last_vision_rects",
+          "type": "List<Rect>",
+          "description": "所有斑点外接矩形列表"
+        },
+        {
+          "name": "last_vision_count",
+          "type": "number",
+          "description": "分析提取出的有效斑点数量"
+        },
+        {
+          "name": "last_vision_elapsed_ms",
+          "type": "real",
+          "description": "斑点分析算法耗时 (ms)"
+        }
+      ],
+      "aliases": [
+        "连通域分析",
+        "斑点分析",
+        "轮廓计数",
+        "連通域分析",
+        "斑點分析",
+        "blob analysis",
+        "connected components",
+        "blob counting",
+        "ブロッブ解析",
+        "連結成分解析",
+        "블롭 분석",
+        "연결 객체 분석",
+        "Blob-Analyse",
+        "Komponenten-Zählung",
+        "analyse de blob",
+        "composantes connexes"
+      ]
     },
     {
-      "tag": "CropImage",
-      "display_name": "图像精确裁剪 (CropImage)",
-      "icon": "✂️",
+      "tag": "CalibrationMatrix",
+      "display_name": "相机标定矩阵 (CalibrationMatrix)",
+      "icon": "📷",
       "platforms": "All",
-      "description": "截取图片中的指定矩形局部区域，生成一张新的小图",
+      "description": "求解并生成包含相机物理比例尺（mm/pixel）与畸变系数的结构化标定矩阵（CalibrationMatrix）",
       "keywords": [
-        "crop",
-        "cut",
-        "裁剪",
-        "截图",
-        "中心裁剪",
-        "ROI截取"
+        "calibrate",
+        "camera",
+        "matrix",
+        "calibration_matrix",
+        "相机标定矩阵",
+        "畸变矫正",
+        "比例尺",
+        "物理毫米",
+        "内参矩阵",
+        "光学计量"
+      ],
+      "fields": [
+        {
+          "name": "scale_mm_per_pixel",
+          "display_name": "物理比例尺 (mm/pixel)",
+          "intrinsic_type": "Real",
+          "required": true,
+          "group": "比例尺控制",
+          "default_type": "real",
+          "default_value": "1.0",
+          "presets": [
+            "1.0",
+            "0.1",
+            "0.05",
+            "0.01"
+          ],
+          "description": "基础像素换算为毫米比例尺"
+        },
+        {
+          "name": "calibration_json",
+          "display_name": "标定矩阵 JSON (棋盘格/向导自动填充、手动粘贴或引用 Profile 变量)",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "标定矩阵",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "标定矩阵 JSON 字符串或变量引用"
+        }
+      ],
+      "header_toolbar": [
+        {
+          "id": "calibration_wizard",
+          "label": "相机标定向导",
+          "icon": "🔧",
+          "tooltip": "打开交互式相机标定与特征预览工具向导",
+          "execution": {
+            "kind": "dialog",
+            "dialog_id": "calibration_wizard",
+            "mode": 0,
+            "run_backend_before_open": true
+          }
+        },
+        {
+          "id": "ai_copilot",
+          "label": "AI 标定助教",
+          "icon": "🤖",
+          "tooltip": "智能诊断标定板质量与畸变参数",
+          "execution": {
+            "kind": "dialog",
+            "dialog_id": "calibration_wizard",
+            "mode": 3,
+            "run_backend_before_open": true
+          }
+        }
+      ],
+      "output_type": "real",
+      "output_variables": [
+        {
+          "name": "last_vision_status",
+          "type": "boolean",
+          "description": "标定矩阵求解与绑定是否成功 (true/false)"
+        },
+        {
+          "name": "last_vision_elapsed_ms",
+          "type": "real",
+          "description": "标定求解耗时 (ms)"
+        },
+        {
+          "name": "calibration_matrix_json",
+          "type": "string",
+          "description": "生成的相机构造标定矩阵 JSON"
+        },
+        {
+          "name": "scale_mm_per_pixel",
+          "type": "real",
+          "description": "物理换算比例尺 (mm/pixel)"
+        }
+      ],
+      "aliases": [
+        "相机标定矩阵",
+        "标定参数",
+        "物理比例尺",
+        "相機標定矩陣",
+        "標定參數",
+        "calibration matrix",
+        "camera matrix",
+        "pixel scale mapping",
+        "キャリブレーションマトリクス",
+        "レンズ歪み補正",
+        "캘리브레이션 매트릭스",
+        "렌즈 왜곡 보定",
+        "Kalibrierungsmatrix",
+        "Kamera-Matrix",
+        "matrice d'étalonnage",
+        "matrice de caméra"
+      ]
+    },
+    {
+      "tag": "DetectEdge",
+      "display_name": "高精边缘检测与轮廓提取 (DetectEdge)",
+      "icon": "⚡",
+      "platforms": "All",
+      "description": "单节点支持 Canny 滞后门限、0.05px 亚像素导数插值与几何轮廓追踪与过滤提取通道",
+      "keywords": [
+        "detect",
+        "edge",
+        "canny",
+        "subpixel",
+        "contour",
+        "outline",
+        "边缘检测",
+        "Canny",
+        "亚像素",
+        "轮廓提取",
+        "边缘追踪",
+        "高精边缘"
       ],
       "fields": [
         {
           "name": "image",
           "display_name": "源图像路径或变量",
-          "intrinsic_type": "FilePicker",
+          "intrinsic_type": "Path",
+          "group": "输入图像",
           "default_type": "string",
           "default_value": "",
           "presets": [],
-          "description": "输入图像"
+          "description": "待处理图像"
         },
         {
-          "name": "rect",
-          "display_name": "裁剪区域 (x, y, w, h)",
-          "intrinsic_type": "string",
-          "default_type": "string",
-          "default_value": "0, 0, 200, 200",
+          "name": "edge_method",
+          "display_name": "边缘检测算法",
+          "intrinsic_type": "Enum",
+          "required": true,
+          "group": "算法与阈值",
+          "default_type": "Enum",
+          "enum_type": "EdgeMethod",
+          "default_value": "Canny",
           "presets": [
-            "0, 0, 200, 200",
-            "300, 300"
+            "Canny",
+            "Subpixel",
+            "Contour"
           ],
-          "description": "裁剪矩形坐标或中心宽高"
+          "description": "Canny 双阈值 / Subpixel 0.05px 亚像素 / Contour 轮廓追踪"
         },
         {
-          "name": "crop_mode",
-          "display_name": "裁剪模式",
-          "intrinsic_type": "string",
-          "default_type": "string",
-          "default_value": "Rect",
+          "name": "low_threshold",
+          "display_name": "低门限 (0.0~255.0)",
+          "intrinsic_type": "Real",
+          "required": true,
+          "group": "算法与阈值",
+          "default_type": "real",
+          "default_value": "50.0",
           "presets": [
-            "Rect",
-            "Center"
+            "30.0",
+            "50.0",
+            "80.0"
           ],
-          "description": "自由坐标或中心锚点"
+          "description": "低门限"
+        },
+        {
+          "name": "high_threshold",
+          "display_name": "高门限 (0.0~255.0)",
+          "intrinsic_type": "Real",
+          "required": true,
+          "group": "算法与阈值",
+          "default_type": "real",
+          "default_value": "100.0",
+          "presets": [
+            "100.0",
+            "150.0",
+            "200.0"
+          ],
+          "description": "高门限"
+        },
+        {
+          "name": "min_area",
+          "display_name": "最小轮廓面积",
+          "intrinsic_type": "real",
+          "group": "面积门限",
+          "default_type": "real",
+          "default_value": "10.0",
+          "presets": [
+            "10.0",
+            "50.0",
+            "100.0"
+          ],
+          "description": "最小轮廓面积门限"
+        },
+        {
+          "name": "max_area",
+          "display_name": "最大轮廓面积",
+          "intrinsic_type": "real",
+          "group": "面积门限",
+          "default_type": "real",
+          "default_value": "1000000.0",
+          "presets": [
+            "10000.0",
+            "1000000.0"
+          ],
+          "description": "最大轮廓面积门限"
+        },
+        {
+          "name": "subpixel_method",
+          "display_name": "亚像素插值算法",
+          "intrinsic_type": "Enum",
+          "group": "高级微调",
+          "is_advanced": true,
+          "default_type": "Enum",
+          "enum_type": "SubpixelMethod",
+          "default_value": "GaussianInterpolation",
+          "presets": [
+            "GaussianInterpolation",
+            "Parabolic"
+          ],
+          "description": "高斯或抛物线插值"
         },
         {
           "name": "output_path",
-          "display_name": "保存路径 (可选)",
-          "intrinsic_type": "string",
+          "display_name": "保存边缘掩码图 (可选)",
+          "intrinsic_type": "Path",
+          "group": "高级微调",
+          "is_advanced": true,
           "default_type": "string",
           "default_value": "",
           "presets": [],
-          "description": "可选输出路径"
+          "description": "保存离线掩码图"
         }
       ],
-      "output_type": "Image"
-    },
-    {
-      "tag": "CvtColor",
-      "display_name": "颜色空间转换 (CvtColor)",
-      "icon": "🎨",
-      "platforms": "All",
-      "description": "转换图片的色彩模式（如彩色转黑白灰度等）",
-      "keywords": [
-        "color",
-        "cvt_color",
-        "色彩空间",
-        "灰度化",
-        "hsv",
-        "rgb",
-        "bgr"
-      ],
-      "fields": [
+      "output_type": "Image",
+      "output_variables": [
         {
-          "name": "image",
-          "display_name": "源图像路径或变量",
-          "intrinsic_type": "FilePicker",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [],
-          "description": "输入图像"
+          "name": "last_vision_status",
+          "type": "boolean",
+          "description": "边缘检测是否包含有效目标 (true/false)"
         },
         {
-          "name": "code",
-          "display_name": "转换模式",
-          "intrinsic_type": "string",
-          "default_type": "string",
-          "default_value": "RGB2GRAY",
-          "presets": [
-            "RGB2GRAY",
-            "BGR2GRAY",
-            "RGB2HSV",
-            "BGR2RGB"
-          ],
-          "description": "颜色转换类型"
+          "name": "last_vision_elapsed_ms",
+          "type": "real",
+          "description": "算法耗时 (ms)"
         },
         {
-          "name": "output_path",
-          "display_name": "保存路径 (可选)",
-          "intrinsic_type": "string",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [],
-          "description": "可选输出路径"
+          "name": "last_vision_point",
+          "type": "Point",
+          "description": "主边缘/轮廓中心坐标"
+        },
+        {
+          "name": "last_vision_points",
+          "type": "List<Point>",
+          "description": "提取到的所有边缘坐标点阵"
+        },
+        {
+          "name": "last_vision_rect",
+          "type": "Rect",
+          "description": "主轮廓外接矩形"
+        },
+        {
+          "name": "last_vision_rects",
+          "type": "List<Rect>",
+          "description": "所有符合条件的轮廓外接矩形列表"
+        },
+        {
+          "name": "last_vision_count",
+          "type": "number",
+          "description": "提取到的有效边缘点/轮廓数量"
         }
       ],
-      "output_type": "Image"
+      "aliases": [
+        "高精边缘检测",
+        "轮廓提取与过滤",
+        "亚像素边缘提取",
+        "高精邊緣檢測",
+        "輪廓提取與過濾",
+        "detect edge",
+        "edge detection",
+        "canny subpixel contour",
+        "エッジ検出",
+        "輪廓抽出",
+        "에지 검출",
+        "윤곽선 추출",
+        "Kantenerkennung",
+        "Konturerfassung",
+        "détection de contours",
+        "extraction de contours"
+      ]
     },
     {
       "tag": "FindColor",
-      "display_name": "区域找色与色块定位 (FindColor)",
+      "display_name": "区域找色与色彩感知 (FindColor)",
       "icon": "🎯",
       "platforms": "All",
-      "description": "在屏幕或图片中寻找指定颜色的像素或色块位置",
+      "description": "在屏幕或图片中寻找指定颜色的像素/色块、多点拓扑或检验像素吸色",
       "keywords": [
         "color",
         "find_color",
         "找色",
         "找色块",
         "像素定位",
-        "容差"
+        "多点找色",
+        "吸色",
+        "容差",
+        "fixture"
       ],
       "fields": [
         {
           "name": "image",
           "display_name": "源图像路径或变量",
-          "intrinsic_type": "FilePicker",
+          "intrinsic_type": "Path",
+          "group": "输入图像",
           "default_type": "string",
           "default_value": "",
           "presets": [],
@@ -210,8 +670,10 @@
         {
           "name": "color",
           "display_name": "目标颜色 (如 #FF0000)",
-          "intrinsic_type": "string",
-          "default_type": "string",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "目标颜色",
+          "default_type": "String",
           "default_value": "#FF0000",
           "presets": [
             "#FF0000",
@@ -224,7 +686,9 @@
         {
           "name": "tolerance",
           "display_name": "偏色容差 (0~255)",
-          "intrinsic_type": "number",
+          "intrinsic_type": "Integer",
+          "required": true,
+          "group": "容差与模式",
           "default_type": "number",
           "default_value": "10",
           "presets": [
@@ -237,233 +701,225 @@
         },
         {
           "name": "search_region",
-          "display_name": "搜索区域 ROI",
-          "intrinsic_type": "string",
-          "default_type": "string",
+          "display_name": "搜索区域 ROI / 像素坐标",
+          "intrinsic_type": "String",
+          "group": "搜索区域",
+          "default_type": "String",
           "default_value": "",
           "presets": [],
-          "description": "x, y, w, h 区域"
+          "description": "x, y, w, h 区域或 x,y 像素坐标"
         },
         {
           "name": "find_mode",
           "display_name": "定位模式",
-          "intrinsic_type": "string",
-          "default_type": "string",
+          "intrinsic_type": "Enum",
+          "required": true,
+          "group": "容差与模式",
+          "default_type": "Enum",
+          "enum_type": "FindColorMode",
           "default_value": "First",
           "presets": [
             "First",
-            "Centroid"
+            "Centroid",
+            "MultiPoint",
+            "PixelCheck"
           ],
-          "description": "首个像素或色块质心"
-        },
-        {
-          "name": "debug_save_path",
-          "display_name": "调试截图路径",
-          "intrinsic_type": "string",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [],
-          "description": "可视化标记保存路径"
-        }
-      ],
-      "output_type": "Point"
-    },
-    {
-      "tag": "FindContours",
-      "display_name": "轮廓提取与多维过滤 (FindContours)",
-      "icon": "〰️",
-      "platforms": "All",
-      "description": "提取黑白图片中的物体轮廓边缘，获取物体的中心位置和大小",
-      "keywords": [
-        "contour",
-        "find_contours",
-        "轮廓提取",
-        "边缘追踪",
-        "多维过滤",
-        "面积过滤",
-        "外接矩形"
-      ],
-      "fields": [
-        {
-          "name": "image",
-          "display_name": "源二值/灰度图像",
-          "intrinsic_type": "FilePicker",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [],
-          "description": "二值化或灰度图像"
-        },
-        {
-          "name": "min_area",
-          "display_name": "最小面积阈值",
-          "intrinsic_type": "real",
-          "default_type": "real",
-          "default_value": "10.0",
-          "presets": [
-            "5.0",
-            "10.0",
-            "50.0",
-            "100.0"
-          ],
-          "description": "滤除微小噪点面积"
-        },
-        {
-          "name": "max_area",
-          "display_name": "最大面积阈值",
-          "intrinsic_type": "real",
-          "default_type": "real",
-          "default_value": "10000000.0",
-          "presets": [
-            "10000.0",
-            "1000000.0"
-          ],
-          "description": "最大轮廓面积"
-        },
-        {
-          "name": "min_perimeter",
-          "display_name": "最小周长阈值",
-          "intrinsic_type": "real",
-          "default_type": "real",
-          "default_value": "0.0",
-          "presets": [
-            "0.0",
-            "20.0",
-            "50.0"
-          ],
-          "description": "最小周长"
-        }
-      ],
-      "output_type": "Point"
-    },
-    {
-      "tag": "FindMultiColor",
-      "display_name": "多点锚点找色 (FindMultiColor)",
-      "icon": "🌈",
-      "platforms": "All",
-      "description": "通过比对多个固定相对位置的颜色点来精准定位目标，抗干扰能力极强",
-      "keywords": [
-        "multi_color",
-        "find_multi_color",
-        "多点找色",
-        "比色",
-        "锚点定位",
-        "动态界面"
-      ],
-      "fields": [
-        {
-          "name": "image",
-          "display_name": "源图像路径或变量",
-          "intrinsic_type": "FilePicker",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [],
-          "description": "输入图像"
-        },
-        {
-          "name": "anchor_color",
-          "display_name": "主点基准颜色",
-          "intrinsic_type": "string",
-          "default_type": "string",
-          "default_value": "#FFFFFF",
-          "presets": [
-            "#FFFFFF",
-            "#1E90FF"
-          ],
-          "description": "主点色值"
+          "description": "First: 首像素 | Centroid: 质心 | MultiPoint: 多点拓扑 | PixelCheck: 吸色校验"
         },
         {
           "name": "offset_points",
-          "display_name": "相对偏移点列表",
-          "intrinsic_type": "string",
+          "display_name": "相对偏移点列表 (MultiPoint 模式)",
+          "intrinsic_type": "String",
+          "group": "高级定位",
           "default_type": "string",
-          "default_value": "5,0,#FF0000|0,5,#0000FF",
+          "default_value": "",
           "presets": [],
-          "description": "格式: dx,dy,#Color|..."
+          "description": "格式: dx,dy,#Color|... 或 JSON 数组"
         },
         {
-          "name": "tolerance",
-          "display_name": "偏色容差 (0~255)",
-          "intrinsic_type": "number",
+          "name": "expected_color",
+          "display_name": "期望校验颜色 (PixelCheck 模式)",
+          "intrinsic_type": "String",
+          "group": "高级定位",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "期望比对的颜色 HEX 或 RGB"
+        },
+        {
+          "name": "timeout_ms",
+          "display_name": "超时时间 (ms)",
+          "intrinsic_type": "Integer",
+          "group": "超时与轮询",
+          "is_advanced": true,
           "default_type": "number",
-          "default_value": "15",
+          "default_value": "0",
           "presets": [
-            "10",
-            "15",
-            "25"
+            "0",
+            "1000",
+            "3000",
+            "5000"
           ],
-          "description": "容许的颜色波动范围"
+          "description": "最长允许查找超时毫秒数 (0 为不等待，检索一次后退出)"
         },
         {
-          "name": "search_region",
-          "display_name": "搜索区域 ROI",
-          "intrinsic_type": "string",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [],
-          "description": "限定搜索区域"
-        },
-        {
-          "name": "debug_save_path",
-          "display_name": "调试截图路径",
-          "intrinsic_type": "string",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [],
-          "description": "可视化标记保存路径"
+          "name": "interval_ms",
+          "display_name": "轮询间隔 (ms)",
+          "intrinsic_type": "Integer",
+          "group": "超时与轮询",
+          "is_advanced": true,
+          "default_type": "number",
+          "default_value": "100",
+          "presets": [
+            "50",
+            "100",
+            "200"
+          ],
+          "description": "超时重试匹配间隔毫秒数"
         }
       ],
-      "output_type": "Point"
+      "output_type": "Point",
+      "output_variables": [
+        {
+          "name": "last_vision_status",
+          "type": "boolean",
+          "description": "找色或校验是否成功 (true/false)"
+        },
+        {
+          "name": "last_vision_point",
+          "type": "Point",
+          "description": "找色/拾色目标坐标"
+        },
+        {
+          "name": "last_vision_points",
+          "type": "List<Point>",
+          "description": "符合特征的坐标列表"
+        },
+        {
+          "name": "last_vision_count",
+          "type": "number",
+          "description": "匹配到的像素/色块数量"
+        },
+        {
+          "name": "last_vision_elapsed_ms",
+          "type": "real",
+          "description": "找色算法耗时 (ms)"
+        },
+        {
+          "name": "pixel_color_hex",
+          "type": "string",
+          "description": "取到的 HEX 颜色字符串"
+        }
+      ],
+      "aliases": [
+        "单点找色",
+        "坐标找色",
+        "查找颜色",
+        "多点找色",
+        "像素取色",
+        "單點找色",
+        "尋找顏色",
+        "多點找色",
+        "find color",
+        "pixel color search",
+        "locate color",
+        "multi point color",
+        "色検索",
+        "カラー検索",
+        "マルチカラー検索",
+        "색상 찾기",
+        "픽셀 색상 검색",
+        "Farbe finden",
+        "Farbsuche",
+        "trouver couleur",
+        "chercher couleur"
+      ]
     },
     {
-      "tag": "GetPixelColor",
-      "display_name": "像素拾色与状态判定 (GetPixelColor)",
-      "icon": "🔍",
+      "tag": "FindShape",
+      "display_name": "几何形状识别与定位 (FindShape)",
+      "icon": "⭕",
       "platforms": "All",
-      "description": "获取屏幕或图片上指定坐标点的颜色值，可快速判断按钮或指示灯状态",
+      "description": "基于霍夫空间与拓扑几何分类，精准识别图片中的圆形、直线、矩形及多边形，并返回质心中心坐标与外接轮廓框",
       "keywords": [
-        "pixel",
-        "get_color",
-        "拾色",
-        "测色",
-        "像素颜色",
-        "指示灯状态"
+        "shape",
+        "circle",
+        "line",
+        "rectangle",
+        "triangle",
+        "polygon",
+        "hough",
+        "形状识别",
+        "找圆",
+        "找线",
+        "矩形识别",
+        "多边形分类",
+        "霍夫变换",
+        "几何定位"
       ],
       "fields": [
         {
           "name": "image",
           "display_name": "源图像路径或变量",
-          "intrinsic_type": "FilePicker",
+          "intrinsic_type": "Path",
+          "group": "输入图像",
           "default_type": "string",
           "default_value": "",
           "presets": [],
-          "description": "输入图像"
+          "description": "二值或灰度图像"
         },
         {
-          "name": "coord",
-          "display_name": "像素坐标 (x, y)",
-          "intrinsic_type": "string",
-          "default_type": "string",
-          "default_value": "0,0",
-          "presets": [],
-          "description": "目标点坐标"
-        },
-        {
-          "name": "expected_color",
-          "display_name": "期望颜色 (可选校验)",
-          "intrinsic_type": "string",
-          "default_type": "string",
-          "default_value": "",
+          "name": "target_shape",
+          "display_name": "目标特征形态",
+          "intrinsic_type": "Enum",
+          "required": true,
+          "group": "形状类型",
+          "default_type": "Enum",
+          "enum_type": "TargetShape",
+          "default_value": "Circle",
           "presets": [
-            "#00FF00",
-            "#FF0000",
-            "#FFFFFF"
+            "Circle",
+            "Line",
+            "Rectangle",
+            "Triangle",
+            "Polygon"
           ],
-          "description": "若提供则校验匹配"
+          "description": "目标形状名称"
         },
         {
-          "name": "tolerance",
-          "display_name": "容差 (0~255)",
-          "intrinsic_type": "number",
+          "name": "classify_method",
+          "display_name": "分类定位算法",
+          "intrinsic_type": "Enum",
+          "group": "算法与阈值",
+          "default_type": "Enum",
+          "enum_type": "ShapeClassifyMethod",
+          "default_value": "HoughTransform",
+          "presets": [
+            "HoughTransform",
+            "GeometricClassify",
+            "HuMoments"
+          ],
+          "description": "Hough 空间 / 拓扑拟合 / Hu 不变矩"
+        },
+        {
+          "name": "min_area",
+          "display_name": "最小几何面积",
+          "intrinsic_type": "real",
+          "group": "尺寸过滤",
+          "default_type": "real",
+          "default_value": "30.0",
+          "presets": [
+            "20.0",
+            "50.0",
+            "100.0"
+          ],
+          "description": "过滤小轮廓"
+        },
+        {
+          "name": "min_radius",
+          "display_name": "最小圆半径 (Hough 模式)",
+          "intrinsic_type": "Integer",
+          "group": "尺寸过滤",
           "default_type": "number",
           "default_value": "10",
           "presets": [
@@ -471,76 +927,88 @@
             "10",
             "20"
           ],
-          "description": "比对容差"
+          "description": "仅 Hough 模式生效"
+        },
+        {
+          "name": "max_radius",
+          "display_name": "最大圆半径 (Hough 模式)",
+          "intrinsic_type": "Integer",
+          "group": "尺寸过滤",
+          "default_type": "number",
+          "default_value": "100",
+          "presets": [
+            "50",
+            "100",
+            "200"
+          ],
+          "description": "仅 Hough 模式生效"
+        },
+        {
+          "name": "hough_threshold",
+          "display_name": "霍夫空间投票门限",
+          "intrinsic_type": "Integer",
+          "group": "算法与阈值",
+          "default_type": "number",
+          "default_value": "50",
+          "presets": [
+            "20",
+            "50",
+            "100"
+          ],
+          "description": "投票累加门限"
         }
       ],
-      "output_type": "string"
-    },
-    {
-      "tag": "ImageBlur",
-      "display_name": "图像平滑降噪 (ImageBlur)",
-      "icon": "🌫️",
-      "platforms": "All",
-      "description": "对图片进行平滑模糊去噪处理，消除噪点干扰",
-      "keywords": [
-        "blur",
-        "smooth",
-        "filter",
-        "gaussian",
-        "median",
-        "降噪",
-        "平滑",
-        "高斯模糊",
-        "中值滤波"
-      ],
-      "fields": [
+      "output_type": "Point",
+      "output_variables": [
         {
-          "name": "image",
-          "display_name": "源图像路径或变量",
-          "intrinsic_type": "FilePicker",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [],
-          "description": "输入图像"
+          "name": "last_vision_status",
+          "type": "boolean",
+          "description": "是否找到目标几何形状 (true/false)"
         },
         {
-          "name": "filter_type",
-          "display_name": "滤波算法",
-          "intrinsic_type": "string",
-          "default_type": "string",
-          "default_value": "Gaussian",
-          "presets": [
-            "Gaussian",
-            "Median",
-            "Box"
-          ],
-          "description": "高斯/中值/方框"
+          "name": "last_vision_elapsed_ms",
+          "type": "real",
+          "description": "算法耗时 (ms)"
         },
         {
-          "name": "radius",
-          "display_name": "滤波半径/Sigma",
-          "intrinsic_type": "real",
-          "default_type": "real",
-          "default_value": "2.0",
-          "presets": [
-            "1.0",
-            "2.0",
-            "3.0",
-            "5.0"
-          ],
-          "description": "平滑核尺寸"
+          "name": "last_vision_point",
+          "type": "Point",
+          "description": "识别到的几何形状中心/质心坐标"
         },
         {
-          "name": "output_path",
-          "display_name": "保存路径 (可选)",
-          "intrinsic_type": "string",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [],
-          "description": "可选输出路径"
+          "name": "last_vision_points",
+          "type": "List<Point>",
+          "description": "提取到的所有形状坐标列表"
+        },
+        {
+          "name": "last_vision_rect",
+          "type": "Rect",
+          "description": "主形状外接矩形"
+        },
+        {
+          "name": "detected_shape",
+          "type": "string",
+          "description": "识别到的形状名称类别"
         }
       ],
-      "output_type": "Image"
+      "aliases": [
+        "几何形状识别",
+        "霍夫线圆检测",
+        "多边形拓扑分类",
+        "幾何形狀識別",
+        "霍夫線圓檢測",
+        "find shape",
+        "detect geometric shape",
+        "hough circle line",
+        "図形識別",
+        "円直線検出",
+        "도형 인식",
+        "원 직선 검출",
+        "Formerkennung",
+        "Kreis- und Linienerfassung",
+        "reconnaissance de formes",
+        "détection de cercles et lignes"
+      ]
     },
     {
       "tag": "ImageComparison",
@@ -557,13 +1025,19 @@
         "图像比对",
         "变动分析",
         "页面加载检测",
-        "自动化断言"
+        "自动化断言",
+        "ssim",
+        "ncc",
+        "valid_mask",
+        "ROI对齐比对"
       ],
       "fields": [
         {
           "name": "image_a",
           "display_name": "基准图像 A",
-          "intrinsic_type": "FilePicker",
+          "intrinsic_type": "Path",
+          "required": true,
+          "group": "对比图像",
           "default_type": "string",
           "default_value": "",
           "presets": [],
@@ -572,16 +1046,45 @@
         {
           "name": "image_b",
           "display_name": "比对图像 B",
-          "intrinsic_type": "FilePicker",
+          "intrinsic_type": "Path",
+          "required": true,
+          "group": "对比图像",
           "default_type": "string",
           "default_value": "",
           "presets": [],
           "description": "当前比对图像"
         },
         {
+          "name": "valid_mask",
+          "display_name": "有效 ROI 掩码",
+          "intrinsic_type": "Path",
+          "group": "对比图像",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "可选 ROI 掩码或透视重投影有效掩码（留空自动继承上下文 valid_mask）"
+        },
+        {
+          "name": "comparison_mode",
+          "display_name": "比对算法模式",
+          "intrinsic_type": "Enum",
+          "group": "算法设置",
+          "default_type": "Enum",
+          "enum_type": "ComparisonMode",
+          "default_value": "pixel_diff",
+          "presets": [
+            "pixel_diff",
+            "ssim",
+            "ncc"
+          ],
+          "description": "pixel_diff: 像素差分与 RMSE; ssim: 结构相似度; ncc: 归一化互相关"
+        },
+        {
           "name": "diff_threshold",
           "display_name": "像素差分灵敏度 (0~255)",
-          "intrinsic_type": "number",
+          "intrinsic_type": "Integer",
+          "required": true,
+          "group": "算法设置",
           "default_type": "number",
           "default_value": "15",
           "presets": [
@@ -592,323 +1095,225 @@
           "description": "判定像素变动的阈值"
         },
         {
+          "name": "min_defect_area",
+          "display_name": "最小变动连通域面积",
+          "intrinsic_type": "Integer",
+          "group": "算法设置",
+          "default_type": "number",
+          "default_value": "0",
+          "presets": [
+            "0",
+            "4",
+            "16"
+          ],
+          "description": "判定为真实变动的最小连通域像素数（0 表示禁用去噪）"
+        },
+        {
           "name": "diff_output_path",
           "display_name": "差异红框高亮存盘路径",
-          "intrinsic_type": "string",
+          "intrinsic_type": "Path",
+          "group": "高级选项",
+          "is_advanced": true,
           "default_type": "string",
           "default_value": "",
           "presets": [],
           "description": "变动区域标注存盘路径"
         }
       ],
-      "output_type": "real"
+      "output_type": "real",
+      "output_variables": [
+        {
+          "name": "last_vision_status",
+          "type": "boolean",
+          "description": "图像比对分析是否成功执行 (true/false)"
+        },
+        {
+          "name": "last_vision_score",
+          "type": "real",
+          "description": "两图视觉相似度得分 (0.0~1.0)"
+        },
+        {
+          "name": "last_vision_elapsed_ms",
+          "type": "real",
+          "description": "比对算法耗时 (ms)"
+        },
+        {
+          "name": "diff_pixel_count",
+          "type": "number",
+          "description": "发生变动的像素数量"
+        },
+        {
+          "name": "diff_ratio",
+          "type": "real",
+          "description": "差异变动像素所占百分比"
+        },
+        {
+          "name": "rmse",
+          "type": "real",
+          "description": "均方根差 RMSE 灰度差距"
+        }
+      ],
+      "aliases": [
+        "图像对比",
+        "图片比对",
+        "相似度计算",
+        "SSIM结构相似度",
+        "圖像對比",
+        "圖片比對",
+        "image comparison",
+        "compare images",
+        "image similarity",
+        "ssim check",
+        "画像比較",
+        "類似度計算",
+        "이미지 비교",
+        "유사도 계산",
+        "Bildvergleich",
+        "Bildähnlichkeit berechnen",
+        "comparaison d'images",
+        "similarité d'image"
+      ]
     },
     {
-      "tag": "ImageInRange",
-      "display_name": "颜色区间掩码提取 (ImageInRange)",
-      "icon": "🎚️",
+      "tag": "ImagePreprocess",
+      "display_name": "图像自适应预处理通道 (ImagePreprocess)",
+      "icon": "🧪",
       "platforms": "All",
-      "description": "提取图片中指定颜色范围的内容（如仅保留红色印章），过滤背景杂色",
+      "description": "单节点完成色彩区间过滤、灰度转换、平滑降噪、智能二值化与形态学开闭运算的链式预处理管道，大幅净化图像质量",
       "keywords": [
+        "preprocess",
+        "pipeline",
+        "grayscale",
+        "blur",
+        "threshold",
+        "morphology",
         "in_range",
         "color_mask",
-        "hsv",
-        "掩码",
-        "印章提取",
-        "颜色过滤"
-      ],
-      "fields": [
-        {
-          "name": "image",
-          "display_name": "源图像路径或变量",
-          "intrinsic_type": "FilePicker",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [],
-          "description": "输入图像"
-        },
-        {
-          "name": "lower_bound",
-          "display_name": "下界三元组",
-          "intrinsic_type": "string",
-          "default_type": "string",
-          "default_value": "0, 120, 70",
-          "presets": [
-            "0, 120, 70"
-          ],
-          "description": "如 0, 120, 70"
-        },
-        {
-          "name": "upper_bound",
-          "display_name": "上界三元组",
-          "intrinsic_type": "string",
-          "default_type": "string",
-          "default_value": "10, 255, 255",
-          "presets": [
-            "10, 255, 255"
-          ],
-          "description": "如 10, 255, 255"
-        },
-        {
-          "name": "color_space",
-          "display_name": "色彩空间 (HSV / RGB)",
-          "intrinsic_type": "string",
-          "default_type": "string",
-          "default_value": "HSV",
-          "presets": [
-            "HSV",
-            "RGB"
-          ],
-          "description": "色彩空间类型"
-        },
-        {
-          "name": "output_path",
-          "display_name": "保存路径 (可选)",
-          "intrinsic_type": "string",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [],
-          "description": "可选输出路径"
-        }
-      ],
-      "output_type": "Image"
-    },
-    {
-      "tag": "ImageMorphology",
-      "display_name": "形态学操作 (ImageMorphology)",
-      "icon": "🧬",
-      "platforms": "All",
-      "description": "对黑白图片进行膨胀加粗、腐蚀变细或消除细小噪点",
-      "keywords": [
-        "morphology",
-        "dilate",
-        "erode",
-        "open",
-        "close",
-        "形态学",
-        "膨胀",
-        "腐蚀",
-        "开运算",
-        "闭运算",
-        "去噪",
-        "填孔"
-      ],
-      "fields": [
-        {
-          "name": "image",
-          "display_name": "源二值/灰度图像",
-          "intrinsic_type": "FilePicker",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [],
-          "description": "二值或灰度图像"
-        },
-        {
-          "name": "operation",
-          "display_name": "操作模式",
-          "intrinsic_type": "string",
-          "default_type": "string",
-          "default_value": "Open",
-          "presets": [
-            "Open",
-            "Close",
-            "Dilate",
-            "Erode"
-          ],
-          "description": "开/闭/膨胀/腐蚀"
-        },
-        {
-          "name": "radius",
-          "display_name": "结构元素半径",
-          "intrinsic_type": "number",
-          "default_type": "number",
-          "default_value": "1",
-          "presets": [
-            "1",
-            "2",
-            "3",
-            "5"
-          ],
-          "description": "形态学核半径"
-        },
-        {
-          "name": "norm",
-          "display_name": "核形状 (LInf 方形 / L1 菱形)",
-          "intrinsic_type": "string",
-          "default_type": "string",
-          "default_value": "LInf",
-          "presets": [
-            "LInf",
-            "L1"
-          ],
-          "description": "结构元素拓扑"
-        },
-        {
-          "name": "output_path",
-          "display_name": "保存路径 (可选)",
-          "intrinsic_type": "string",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [],
-          "description": "可选输出路径"
-        }
-      ],
-      "output_type": "Image"
-    },
-    {
-      "tag": "ImageRotate",
-      "display_name": "图像旋转与翻转 (ImageRotate)",
-      "icon": "🔄",
-      "platforms": "All",
-      "description": "将图片旋转 90 度、180 度或进行水平/垂直镜像翻转",
-      "keywords": [
-        "rotate",
-        "flip",
-        "旋转",
-        "翻转",
-        "顺时针",
-        "水平翻转",
-        "垂直翻转"
-      ],
-      "fields": [
-        {
-          "name": "image",
-          "display_name": "源图像路径或变量",
-          "intrinsic_type": "FilePicker",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [],
-          "description": "输入图像"
-        },
-        {
-          "name": "angle",
-          "display_name": "旋转角度 (90, 180, 270)",
-          "intrinsic_type": "number",
-          "default_type": "number",
-          "default_value": "90",
-          "presets": [
-            "0",
-            "90",
-            "180",
-            "270"
-          ],
-          "description": "顺时针角度"
-        },
-        {
-          "name": "flip",
-          "display_name": "镜像翻转模式",
-          "intrinsic_type": "string",
-          "default_type": "string",
-          "default_value": "None",
-          "presets": [
-            "None",
-            "Horizontal",
-            "Vertical"
-          ],
-          "description": "无翻转/水平/垂直"
-        },
-        {
-          "name": "output_path",
-          "display_name": "保存路径 (可选)",
-          "intrinsic_type": "string",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [],
-          "description": "可选输出路径"
-        }
-      ],
-      "output_type": "Image"
-    },
-    {
-      "tag": "ImageThreshold",
-      "display_name": "智能图像二值化 (ImageThreshold)",
-      "icon": "🌓",
-      "platforms": "All",
-      "description": "将彩色或灰度图片转为黑白二值图，方便文字识别或轮廓提取",
-      "keywords": [
-        "threshold",
-        "binarize",
-        "otsu",
-        "adaptive",
+        "图像预处理",
+        "预处理管道",
         "二值化",
-        "黑白",
-        "大津法",
-        "自适应二值化",
-        "ocr增强"
+        "降噪",
+        "形态学",
+        "色彩过滤",
+        "灰度二值化"
       ],
       "fields": [
         {
           "name": "image",
           "display_name": "源图像路径或变量",
-          "intrinsic_type": "FilePicker",
-          "default_type": "string",
+          "intrinsic_type": "Path",
+          "group": "输入图像",
+          "default_type": "Path",
           "default_value": "",
           "presets": [],
           "description": "输入图像"
         },
         {
-          "name": "method",
-          "display_name": "二值化算法",
-          "intrinsic_type": "string",
-          "default_type": "string",
-          "default_value": "Otsu",
+          "name": "pipeline",
+          "display_name": "流水线 JSON 编排",
+          "intrinsic_type": "Json",
+          "required": true,
+          "group": "算子流水线",
+          "default_type": "Json",
+          "default_value": "{\"_preset_id\":\"defect_guided_filter\",\"ops\":[{\"op\":\"CvtColor\",\"params\":{\"code\":\"RGB2GRAY\"}},{\"op\":\"GuidedFilter\",\"params\":{\"radius\":15,\"eps\":0.04}},{\"op\":\"DiffWithSource\",\"params\":{}},{\"op\":\"Threshold\",\"params\":{\"method\":\"Adaptive\",\"block_radius\":7,\"c\":12}},{\"op\":\"Morphology\",\"params\":{\"operation\":\"Open\",\"radius\":1,\"norm\":\"LInf\"}}]}",
           "presets": [
-            "Otsu",
-            "Fixed",
-            "Adaptive"
+            "defect_guided_filter",
+            "flexible_fabric_illumination_norm",
+            "flat_field_vignetting_correction",
+            "smooth_gaussian_blur",
+            "hole_diff_morphology",
+            "specular_structure_tensor",
+            "sparse_low_rank_rpca",
+            "custom"
           ],
-          "description": "大津自适应/固定/局部自适应"
-        },
-        {
-          "name": "thresh",
-          "display_name": "固定阈值 (0~255)",
-          "intrinsic_type": "number",
-          "default_type": "number",
-          "default_value": "128",
-          "presets": [
-            "64",
-            "128",
-            "192"
+          "preset_items": [
+            {
+              "id": "defect_guided_filter",
+              "display_title": "通用高频疵点提取 (引导滤波差分)"
+            },
+            {
+              "id": "flexible_fabric_illumination_norm",
+              "display_title": "柔性织物波浪阴影与暗角消除 (金字塔平场+切片去均值)"
+            },
+            {
+              "id": "flat_field_vignetting_correction",
+              "display_title": "光学镜头四周暗角均衡校正 (金字塔平场)"
+            },
+            {
+              "id": "smooth_gaussian_blur",
+              "display_title": "平面织物平整走线与连续边缘提取 (高斯滤波)"
+            },
+            {
+              "id": "hole_diff_morphology",
+              "display_title": "深色面料暗疵与孔洞破损检测 (形态学差分)"
+            },
+            {
+              "id": "specular_structure_tensor",
+              "display_title": "纯色曲面反光提边 (结构张量)"
+            },
+            {
+              "id": "sparse_low_rank_rpca",
+              "display_title": "微小高频瑕疵提取 (低秩稀疏分解)"
+            },
+            {
+              "id": "custom",
+              "display_title": "自定义"
+            }
           ],
-          "description": "Fixed模式阈值"
-        },
-        {
-          "name": "block_radius",
-          "display_name": "局部自适应半径",
-          "intrinsic_type": "number",
-          "default_type": "number",
-          "default_value": "5",
-          "presets": [
-            "3",
-            "5",
-            "9",
-            "15"
-          ],
-          "description": "Adaptive模式半径"
-        },
-        {
-          "name": "invert",
-          "display_name": "反色反转 (0 否 / 1 是)",
-          "intrinsic_type": "number",
-          "default_type": "number",
-          "default_value": "0",
-          "presets": [
-            "0",
-            "1"
-          ],
-          "description": "黑白倒置"
-        },
-        {
-          "name": "output_path",
-          "display_name": "保存路径 (可选)",
-          "intrinsic_type": "string",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [],
-          "description": "可选输出路径"
+          "description": "自适应算子堆叠执行流水线 JSON 数组"
         }
       ],
-      "output_type": "Image"
+      "header_toolbar": [
+        {
+          "id": "threshold_wizard",
+          "label": "预处理与二值化调参向导",
+          "icon": "🌓",
+          "tooltip": "打开二值化直方图与动态预处理对比预览工具",
+          "execution": {
+            "kind": "dialog",
+            "dialog_id": "threshold_wizard",
+            "run_backend_before_open": true
+          }
+        }
+      ],
+      "output_type": "Image",
+      "output_variables": [
+        {
+          "name": "last_vision_status",
+          "type": "boolean",
+          "description": "图像预处理管道是否成功执行 (true/false)"
+        },
+        {
+          "name": "last_vision_image",
+          "type": "Image",
+          "description": "预处理后的图像输出对象"
+        },
+        {
+          "name": "last_vision_elapsed_ms",
+          "type": "real",
+          "description": "预处理管道耗时 (ms)"
+        }
+      ],
+      "aliases": [
+        "图像组合预处理",
+        "预处理管道",
+        "二值化降噪",
+        "色彩区域掩码",
+        "圖像組合預處理",
+        "預處理管道",
+        "image preprocess",
+        "preprocess pipeline",
+        "adaptive image pipeline",
+        "color in range",
+        "画像前処理パイプライン",
+        "二値化ノイズ除去",
+        "이미지 전처리 파이프라인",
+        "이진化 노이즈 제거",
+        "Bildvorverarbeitung",
+        "Binarisierungs-Pipeline",
+        "pré-traitement d'image",
+        "pipeline de binarisation"
+      ]
     },
     {
       "tag": "MatchTemplate",
@@ -926,13 +1331,19 @@
         "ncc",
         "cross_correlation",
         "dpi",
-        "多尺度"
+        "多尺度",
+        "多目标",
+        "nms",
+        "alpha_mask",
+        "fixture"
       ],
       "fields": [
         {
           "name": "target",
           "display_name": "模板小图路径或变量",
-          "intrinsic_type": "FilePicker",
+          "intrinsic_type": "Path",
+          "required": true,
+          "group": "模板与源图",
           "default_type": "string",
           "default_value": "",
           "presets": [],
@@ -941,7 +1352,8 @@
         {
           "name": "source",
           "display_name": "源大图路径或变量",
-          "intrinsic_type": "FilePicker",
+          "intrinsic_type": "Path",
+          "group": "模板与源图",
           "default_type": "string",
           "default_value": "",
           "presets": [],
@@ -950,7 +1362,9 @@
         {
           "name": "precision",
           "display_name": "匹配精度阈值 (0.0~1.0)",
-          "intrinsic_type": "real",
+          "intrinsic_type": "Real",
+          "required": true,
+          "group": "匹配门槛",
           "default_type": "real",
           "default_value": "0.8",
           "presets": [
@@ -964,8 +1378,9 @@
         {
           "name": "search_region",
           "display_name": "搜索区域 ROI",
-          "intrinsic_type": "string",
-          "default_type": "string",
+          "intrinsic_type": "String",
+          "group": "搜索区域",
+          "default_type": "String",
           "default_value": "",
           "presets": [],
           "description": "x, y, w, h 限制区域"
@@ -973,172 +1388,275 @@
         {
           "name": "multi_scale",
           "display_name": "多尺度搜索 (抗DPI)",
-          "intrinsic_type": "number",
-          "default_type": "number",
-          "default_value": "0",
+          "intrinsic_type": "Boolean",
+          "group": "高级模式",
+          "is_advanced": true,
+          "default_type": "boolean",
+          "default_value": "false",
           "presets": [
-            "0",
-            "1"
+            "true",
+            "false"
           ],
           "description": "开启多尺度粗精匹配"
         },
         {
-          "name": "debug_save_path",
-          "display_name": "调试截图保存路径",
-          "intrinsic_type": "string",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [],
-          "description": "可视化标记存盘路径"
-        }
-      ],
-      "output_type": "Point"
-    },
-    {
-      "tag": "ResizeImage",
-      "display_name": "图像尺寸缩放 (ResizeImage)",
-      "icon": "📐",
-      "platforms": "All",
-      "description": "按指定的宽度高度或按比例缩放图片尺寸",
-      "keywords": [
-        "resize",
-        "scale",
-        "缩放",
-        "放大",
-        "缩小",
-        "分辨率",
-        "比例"
-      ],
-      "fields": [
-        {
-          "name": "image",
-          "display_name": "源图像路径或变量",
-          "intrinsic_type": "FilePicker",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [],
-          "description": "输入图像"
-        },
-        {
-          "name": "size",
-          "display_name": "目标尺寸/比例",
-          "intrinsic_type": "string",
-          "default_type": "string",
-          "default_value": "800, 600",
+          "name": "max_count",
+          "display_name": "最大匹配数量",
+          "intrinsic_type": "Integer",
+          "group": "高级模式",
+          "is_advanced": true,
+          "default_type": "number",
+          "default_value": "1",
           "presets": [
-            "800, 600",
-            "1920, 1080",
-            "0.5",
-            "2.0"
+            "1",
+            "5",
+            "10",
+            "50"
           ],
-          "description": "宽, 高 或 比例因子"
+          "description": "允许返回的最大匹配目标数 (1 为单目标，>1 为多目标)"
         },
         {
-          "name": "mode",
-          "display_name": "模式 (Dimensions/Scale)",
-          "intrinsic_type": "string",
-          "default_type": "string",
-          "default_value": "Dimensions",
-          "presets": [
-            "Dimensions",
-            "Scale"
-          ],
-          "description": "绝对尺寸或比例"
-        },
-        {
-          "name": "keep_aspect_ratio",
-          "display_name": "保持宽高比",
-          "intrinsic_type": "number",
+          "name": "timeout_ms",
+          "display_name": "超时时间 (ms)",
+          "intrinsic_type": "Integer",
+          "group": "超时与轮询",
+          "is_advanced": true,
           "default_type": "number",
           "default_value": "0",
           "presets": [
             "0",
-            "1"
+            "1000",
+            "3000",
+            "5000"
           ],
-          "description": "是否锁定长宽比"
+          "description": "最长允许查找超时毫秒数 (0 为不等待，检索一次后退出)"
         },
         {
-          "name": "output_path",
-          "display_name": "保存路径 (可选)",
-          "intrinsic_type": "string",
-          "default_type": "string",
-          "default_value": "",
-          "presets": [],
-          "description": "可选输出路径"
+          "name": "interval_ms",
+          "display_name": "轮询间隔 (ms)",
+          "intrinsic_type": "Integer",
+          "group": "超时与轮询",
+          "is_advanced": true,
+          "default_type": "number",
+          "default_value": "100",
+          "presets": [
+            "50",
+            "100",
+            "200"
+          ],
+          "description": "超时重试匹配间隔毫秒数"
         }
       ],
-      "output_type": "Image"
+      "output_type": "Point",
+      "output_variables": [
+        {
+          "name": "last_vision_status",
+          "type": "boolean",
+          "description": "模板查找是否匹配成功 (true/false)"
+        },
+        {
+          "name": "last_vision_point",
+          "type": "Point",
+          "description": "最佳匹配目标的中心坐标"
+        },
+        {
+          "name": "last_vision_points",
+          "type": "List<Point>",
+          "description": "所有符合条件匹配目标的中心坐标列表"
+        },
+        {
+          "name": "last_vision_rect",
+          "type": "Rect",
+          "description": "最佳匹配目标的外接矩形"
+        },
+        {
+          "name": "last_vision_rects",
+          "type": "List<Rect>",
+          "description": "所有匹配目标的外接矩形列表"
+        },
+        {
+          "name": "last_vision_score",
+          "type": "real",
+          "description": "最高匹配置信度得分 (0.0~1.0)"
+        },
+        {
+          "name": "last_vision_count",
+          "type": "number",
+          "description": "匹配到的目标数量"
+        },
+        {
+          "name": "last_vision_elapsed_ms",
+          "type": "real",
+          "description": "模板匹配算法耗时 (ms)"
+        }
+      ],
+      "aliases": [
+        "屏幕找图",
+        "模板匹配",
+        "图片查找",
+        "多目标找图",
+        "螢幕找圖",
+        "match template",
+        "template matching",
+        "find image on screen",
+        "multi target search",
+        "テンプレートマッチング",
+        "画像一致検索",
+        "템플릿 매칭",
+        "화면 이미지 찾기",
+        "Vorlagenabgleich",
+        "Template-Matching",
+        "reconnaissance de modèle",
+        "recherche d'image"
+      ]
     },
     {
-      "tag": "ShapeRecognition",
-      "display_name": "几何形状识别与匹配 (ShapeRecognition)",
-      "icon": "🔺",
+      "tag": "MeasureDimension",
+      "display_name": "尺寸与公差测量 (MeasureDimension)",
+      "icon": "📏",
       "platforms": "All",
-      "description": "自动识别图片中的圆形、矩形、三角形等多边形形状与位置",
+      "description": "精确测量点线距离、线线夹角与圆度公差，换算真实物理毫米值，并进行 OK/NG 工业公差判定",
       "keywords": [
-        "shape",
-        "recognition",
-        "classify",
-        "circle",
-        "rectangle",
-        "triangle",
-        "形状识别",
-        "圆识别",
-        "矩形识别",
-        "多边形分类",
-        "Hu矩"
+        "measure",
+        "dimension",
+        "distance",
+        "angle",
+        "tolerance",
+        "尺寸测量",
+        "公差检验",
+        "OK/NG",
+        "夹角",
+        "距离",
+        "光学计量"
       ],
       "fields": [
         {
-          "name": "image",
-          "display_name": "源图像路径或变量",
-          "intrinsic_type": "FilePicker",
+          "name": "measure_type",
+          "display_name": "测量类型",
+          "intrinsic_type": "Enum",
+          "required": true,
+          "group": "测量类型",
+          "default_type": "Enum",
+          "enum_type": "MeasureType",
+          "default_value": "Distance",
+          "presets": [
+            "Distance",
+            "Angle",
+            "Circularity"
+          ],
+          "description": "Distance 距离 / Angle 角度 / Circularity 圆度"
+        },
+        {
+          "name": "feature1",
+          "display_name": "目标特征一",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "特征坐标",
+          "default_type": "String",
+          "default_value": "last_match_points",
+          "presets": [
+            "last_match_points",
+            "subpixel_points"
+          ],
+          "description": "坐标或特征变量"
+        },
+        {
+          "name": "feature2",
+          "display_name": "目标特征二",
+          "intrinsic_type": "String",
+          "group": "特征坐标",
           "default_type": "string",
-          "default_value": "",
+          "default_value": "0, 0",
           "presets": [],
-          "description": "二值或灰度图像"
+          "description": "第二特征坐标或变量"
         },
         {
-          "name": "mode",
-          "display_name": "工作模式",
-          "intrinsic_type": "string",
-          "default_type": "string",
-          "default_value": "GeometricClassify",
-          "presets": [
-            "GeometricClassify",
-            "TemplateMatch"
-          ],
-          "description": "几何分类或特征比对"
-        },
-        {
-          "name": "target_shape",
-          "display_name": "目标形状 (比对模式生效)",
-          "intrinsic_type": "string",
-          "default_type": "string",
-          "default_value": "Circle",
-          "presets": [
-            "Circle",
-            "Rectangle",
-            "Triangle",
-            "Polygon"
-          ],
-          "description": "目标形状名称"
-        },
-        {
-          "name": "min_area",
-          "display_name": "最小轮廓面积",
-          "intrinsic_type": "real",
+          "name": "scale_mm_per_pixel",
+          "display_name": "物理比例尺 (mm/pixel)",
+          "intrinsic_type": "Real",
+          "group": "比例尺与公差",
           "default_type": "real",
-          "default_value": "30.0",
+          "default_value": "1.0",
           "presets": [
-            "20.0",
-            "50.0",
-            "100.0"
+            "1.0",
+            "0.1",
+            "0.05"
           ],
-          "description": "过滤小轮廓"
+          "description": "像素换算为毫米比率"
+        },
+        {
+          "name": "min_limit",
+          "display_name": "公差下限",
+          "intrinsic_type": "Real",
+          "group": "比例尺与公差",
+          "default_type": "real",
+          "default_value": "0.0",
+          "presets": [
+            "0.0",
+            "10.0"
+          ],
+          "description": "判定 OK/NG 下门限"
+        },
+        {
+          "name": "max_limit",
+          "display_name": "公差上限",
+          "intrinsic_type": "Real",
+          "group": "比例尺与公差",
+          "default_type": "real",
+          "default_value": "10000.0",
+          "presets": [
+            "100.0",
+            "1000.0"
+          ],
+          "description": "判定 OK/NG 上门限"
         }
       ],
-      "output_type": "string"
+      "output_type": "real",
+      "output_variables": [
+        {
+          "name": "last_vision_status",
+          "type": "boolean",
+          "description": "尺寸测量是否成功且公差结果为 OK (true/false)"
+        },
+        {
+          "name": "last_vision_score",
+          "type": "real",
+          "description": "测量换算得到的物理数值"
+        },
+        {
+          "name": "last_vision_elapsed_ms",
+          "type": "real",
+          "description": "尺寸计算耗时 (ms)"
+        },
+        {
+          "name": "measured_value_mm",
+          "type": "real",
+          "description": "实际换算物理毫米数值/角度"
+        },
+        {
+          "name": "measurement_ok",
+          "type": "boolean",
+          "description": "公差范围判定结果 (OK 为 true / NG 为 false)"
+        }
+      ],
+      "aliases": [
+        "尺寸测量",
+        "公差检验",
+        "几何形位公差",
+        "尺寸測量",
+        "公差檢驗",
+        "dimension measurement",
+        "distance angle measurement",
+        "tolerance OK/NG test",
+        "寸法測定",
+        "公差判定",
+        "치수 측정",
+        "공차 판정",
+        "Muster-Messung",
+        "Toleranz-Prüfung",
+        "mesure de dimensions",
+        "test de tolérance"
+      ]
     },
     {
       "tag": "TableGridDetect",
@@ -1158,14 +1676,877 @@
         {
           "name": "image",
           "display_name": "包含表格网格的源图像",
-          "intrinsic_type": "FilePicker",
+          "intrinsic_type": "Path",
+          "group": "输入图像",
           "default_type": "string",
           "default_value": "",
           "presets": [],
           "description": "表格截图或图像"
         }
       ],
-      "output_type": "TableGridResult"
+      "output_type": "TableGridResult",
+      "output_variables": [
+        {
+          "name": "last_vision_status",
+          "type": "boolean",
+          "description": "表格网格分割是否成功 (true/false)"
+        },
+        {
+          "name": "last_vision_elapsed_ms",
+          "type": "real",
+          "description": "网格分割算法耗时 (ms)"
+        },
+        {
+          "name": "grid_rows",
+          "type": "number",
+          "description": "检测到的表格行数"
+        },
+        {
+          "name": "grid_cols",
+          "type": "number",
+          "description": "检测到的表格列数"
+        },
+        {
+          "name": "grid_cells_count",
+          "type": "number",
+          "description": "分割出的单元格总数量"
+        }
+      ],
+      "aliases": [
+        "表格网格检测",
+        "表格线识别",
+        "单元格分割",
+        "表格網格檢測",
+        "表格線識別",
+        "table grid detect",
+        "detect table cells",
+        "table line recognition",
+        "表グリッド検出",
+        "表の罫線認識",
+        "표 그리드 검출",
+        "테이블 격자 인식",
+        "Tabellengitter erkennen",
+        "Tabellenlinien-Erkennung",
+        "détection de grille de tableau",
+        "détecter tableau"
+      ]
+    },
+    {
+      "tag": "CropImage",
+      "display_name": "图像裁剪 (CropImage)",
+      "icon": "✂️",
+      "platforms": "All",
+      "description": "基于指定 ROI 坐标或中心锚点对图像进行精确裁剪，支持姿态跟随偏移与越界安全保护",
+      "keywords": [
+        "crop",
+        "roi",
+        "cut",
+        "bbox",
+        "fixture",
+        "图像裁剪",
+        "裁剪",
+        "姿态跟随",
+        "局部区域"
+      ],
+      "fields": [
+        {
+          "name": "image",
+          "display_name": "源图像路径或变量",
+          "intrinsic_type": "Path",
+          "required": true,
+          "group": "输入与选区",
+          "default_type": "Path",
+          "default_value": "",
+          "presets": [],
+          "description": "输入源图像路径或上下文变量"
+        },
+        {
+          "name": "crop_rect",
+          "display_name": "裁剪区域 (x, y, w, h)",
+          "intrinsic_type": "Rect",
+          "required": true,
+          "group": "输入与选区",
+          "default_type": "Rect",
+          "default_value": "0, 0, 200, 200",
+          "presets": [
+            "0, 0, 200, 200"
+          ],
+          "field_toolbar_actions": [
+            {
+              "id": "edit_roi",
+              "icon": "✂️",
+              "label": "ROI 选择",
+              "tooltip": "打开可视化交互式 ROI 选区辅助窗口",
+              "enabled": true,
+              "execution": {
+                "kind": "host_tool",
+                "tool": "roi_editor"
+              }
+            }
+          ],
+          "description": "裁剪矩形区域 (x, y, w, h)"
+        },
+        {
+          "name": "crop_mode",
+          "display_name": "裁剪模式",
+          "intrinsic_type": "Enum",
+          "group": "姿态与模式",
+          "default_type": "Enum",
+          "enum_type": "CropMode",
+          "default_value": "Rect",
+          "presets": [
+            "Rect",
+            "Center"
+          ],
+          "description": "自由矩形 Rect 或中心锚点 Center"
+        },
+        {
+          "name": "fixture_origin",
+          "display_name": "基准姿态参考点",
+          "intrinsic_type": "Point",
+          "group": "姿态与模式",
+          "default_type": "Point",
+          "default_value": "",
+          "presets": [
+            "last_vision_point"
+          ],
+          "description": "姿态跟随基准点（若传入则以此点动态偏移裁剪框）"
+        }
+      ],
+      "header_toolbar": [
+        {
+          "id": "edit_roi",
+          "label": "ROI 选择",
+          "icon": "✂️",
+          "tooltip": "打开可视化交互式 ROI 选区辅助窗口",
+          "execution": {
+            "kind": "host_tool",
+            "tool": "roi_editor"
+          }
+        }
+      ],
+      "output_type": "Image",
+      "output_variables": [
+        {
+          "name": "last_vision_status",
+          "type": "boolean",
+          "description": "图像裁剪动作是否成功执行 (true/false)"
+        },
+        {
+          "name": "last_vision_image",
+          "type": "Image",
+          "description": "裁剪后的输出图像"
+        },
+        {
+          "name": "last_vision_elapsed_ms",
+          "type": "real",
+          "description": "裁剪算法耗时 (ms)"
+        }
+      ],
+      "aliases": [
+        "图像裁剪",
+        "图像ROI裁剪",
+        "圖像裁剪",
+        "crop image",
+        "image crop",
+        "ROI 裁剪"
+      ]
+    },
+    {
+      "tag": "ResizeImage",
+      "display_name": "图像缩放 (ResizeImage)",
+      "icon": "📐",
+      "platforms": "All",
+      "description": "对图像分辨率或比例因子进行按需放缩，支持保持长宽比与双线性/近邻/Lanczos3 重采样",
+      "keywords": [
+        "resize",
+        "scale",
+        "dimension",
+        "resolution",
+        "aspect",
+        "interpolation",
+        "图像缩放",
+        "缩放",
+        "分辨率",
+        "插值"
+      ],
+      "fields": [
+        {
+          "name": "image",
+          "display_name": "源图像路径或变量",
+          "intrinsic_type": "Path",
+          "group": "输入图像",
+          "default_type": "Path",
+          "default_value": "",
+          "presets": [],
+          "description": "输入图像"
+        },
+        {
+          "name": "resize_mode",
+          "display_name": "缩放模式",
+          "intrinsic_type": "Enum",
+          "default_type": "Enum",
+          "enum_type": "ResizeMode",
+          "required": true,
+          "group": "缩放维度",
+          "default_value": "Dimensions",
+          "presets": [
+            "Dimensions",
+            "Scale"
+          ],
+          "description": "按绝对尺寸 Dimensions 或比例因子 Scale 缩放"
+        },
+        {
+          "name": "target_size",
+          "display_name": "缩放尺寸/比例",
+          "intrinsic_type": "Size",
+          "required": true,
+          "group": "缩放维度",
+          "default_type": "Size",
+          "default_value": "800, 600",
+          "presets": [
+            "800, 600",
+            "0.5",
+            "2.0"
+          ],
+          "description": "目标宽,高 或 浮点缩放比例"
+        },
+        {
+          "name": "keep_aspect_ratio",
+          "display_name": "保持长宽比",
+          "intrinsic_type": "Boolean",
+          "group": "插值设置",
+          "default_type": "Boolean",
+          "default_value": "false",
+          "presets": [
+            "true",
+            "false"
+          ],
+          "description": "是否锁定长宽比"
+        },
+        {
+          "name": "interpolation",
+          "display_name": "插值算法",
+          "intrinsic_type": "Enum",
+          "default_type": "Enum",
+          "enum_type": "InterpolationMethod",
+          "group": "插值设置",
+          "default_value": "Bilinear",
+          "presets": [
+            "Bilinear",
+            "Nearest",
+            "Lanczos3"
+          ],
+          "description": "插值重采样算法"
+        }
+      ],
+      "output_type": "Image",
+      "output_variables": [
+        {
+          "name": "last_vision_status",
+          "type": "boolean",
+          "description": "图像缩放动作是否成功执行 (true/false)"
+        },
+        {
+          "name": "last_vision_image",
+          "type": "Image",
+          "description": "缩放后的输出图像"
+        },
+        {
+          "name": "last_vision_elapsed_ms",
+          "type": "real",
+          "description": "缩放算法耗时 (ms)"
+        }
+      ],
+      "aliases": [
+        "图像缩放",
+        "图像尺寸缩放",
+        "圖像縮放",
+        "resize image",
+        "image resize",
+        "scale image"
+      ]
+    },
+    {
+      "tag": "RotateImage",
+      "display_name": "旋转与镜像 (RotateImage)",
+      "icon": "🔄",
+      "platforms": "All",
+      "description": "对图像进行顺时针正交旋转（0°/90°/180°/270°）及水平/垂直镜像翻转",
+      "keywords": [
+        "rotate",
+        "flip",
+        "angle",
+        "mirror",
+        "orientation",
+        "图像旋转",
+        "旋转",
+        "翻转",
+        "镜像"
+      ],
+      "fields": [
+        {
+          "name": "image",
+          "display_name": "源图像路径或变量",
+          "intrinsic_type": "Path",
+          "group": "输入图像",
+          "default_type": "Path",
+          "default_value": "",
+          "presets": [],
+          "description": "输入图像"
+        },
+        {
+          "name": "rotate_angle",
+          "display_name": "旋转角度 (0, 90, 180, 270)",
+          "intrinsic_type": "Number",
+          "required": true,
+          "group": "旋转参数",
+          "default_type": "Number",
+          "default_value": "90",
+          "presets": [
+            "0",
+            "90",
+            "180",
+            "270"
+          ],
+          "description": "顺时针正交旋转角度"
+        },
+        {
+          "name": "flip_mode",
+          "display_name": "镜像翻转模式",
+          "intrinsic_type": "Enum",
+          "default_type": "Enum",
+          "enum_type": "FlipMode",
+          "group": "旋转参数",
+          "default_value": "None",
+          "presets": [
+            "None",
+            "Horizontal",
+            "Vertical"
+          ],
+          "description": "镜像翻转方式"
+        }
+      ],
+      "output_type": "Image",
+      "output_variables": [
+        {
+          "name": "last_vision_status",
+          "type": "boolean",
+          "description": "图像旋转镜像动作是否成功执行 (true/false)"
+        },
+        {
+          "name": "last_vision_image",
+          "type": "Image",
+          "description": "旋转/翻转后的输出图像"
+        },
+        {
+          "name": "last_vision_elapsed_ms",
+          "type": "real",
+          "description": "旋转算法耗时 (ms)"
+        }
+      ],
+      "aliases": [
+        "旋转与镜像",
+        "图像旋转",
+        "圖像旋轉",
+        "rotate image",
+        "image rotate",
+        "flip image"
+      ]
+    },
+    {
+      "tag": "UndistortImage",
+      "display_name": "图像解畸变 (UndistortImage)",
+      "icon": "🔎",
+      "platforms": "All",
+      "description": "根据相机内参矩阵(K)与畸变系数([k1, k2, p1, p2])对图像进行镜头畸变消除与双线性重采样矫正",
+      "keywords": [
+        "undistort",
+        "distortion",
+        "camera",
+        "de-distortion",
+        "图像解畸变",
+        "镜头矫正",
+        "畸变修复",
+        "内参校正"
+      ],
+      "fields": [
+        {
+          "name": "image",
+          "display_name": "源图像路径或变量",
+          "intrinsic_type": "Path",
+          "group": "输入图像",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "源图像路径或变量"
+        },
+        {
+          "name": "calibration_matrix",
+          "display_name": "标定矩阵 JSON (可选，默认继承上下文 calibration_matrix)",
+          "intrinsic_type": "String",
+          "group": "标定矩阵",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "标定矩阵 JSON 字符串或变量引用"
+        },
+        {
+          "name": "output_path",
+          "display_name": "保存路径 (可选，留空返回内存图像)",
+          "intrinsic_type": "Path",
+          "group": "高级选项",
+          "is_advanced": true,
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "矫正后的图像存盘路径"
+        }
+      ],
+      "output_type": "Image",
+      "output_variables": [
+        {
+          "name": "last_vision_status",
+          "type": "boolean",
+          "description": "图像重采样解畸变是否成功 (true/false)"
+        },
+        {
+          "name": "last_vision_elapsed_ms",
+          "type": "real",
+          "description": "解畸变插值重采样耗时 (ms)"
+        }
+      ],
+      "aliases": [
+        "图像解畸变",
+        "镜头畸变矫正",
+        "相机解畸变",
+        "圖像解畸變",
+        "鏡頭畸變矯正",
+        "undistort image",
+        "camera lens correction",
+        "image de-distortion",
+        "画像歪み補正",
+        "レンズ歪み補正",
+        "이미지 왜곡 보정",
+        "카메라 렌즈 보정",
+        "Bild Entzerrung",
+        "Kamera Objektivkorrektur",
+        "correction de distortion d'image",
+        "étalonnage d'objectif"
+      ]
+    },
+    {
+      "tag": "RibbonUnroll",
+      "display_name": "沿线条带展开 (RibbonUnroll)",
+      "icon": "📐",
+      "platforms": "All",
+      "description": "基于结构张量与能量场追踪弯曲缝线/胶路轨迹，并沿弧长严格等距展开为平直矩形条带",
+      "keywords": [
+        "unroll",
+        "ribbon",
+        "spline",
+        "seam",
+        "flatten",
+        "条带展开",
+        "样条拉直",
+        "缝线展开",
+        "胶路展开"
+      ],
+      "fields": [
+        {
+          "name": "image",
+          "display_name": "源图像路径或变量",
+          "intrinsic_type": "Path",
+          "group": "输入图像",
+          "default_type": "Path",
+          "default_value": "",
+          "presets": [],
+          "description": "输入原始图像或局部裁剪图 (如 CropImage.last_vision_image)"
+        },
+        {
+          "name": "tracking_mode",
+          "display_name": "寻径模式",
+          "intrinsic_type": "Enum",
+          "required": true,
+          "group": "寻径模式",
+          "default_type": "Enum",
+          "enum_type": "RibbonTrackingMode",
+          "default_value": "EnergyTensorDP",
+          "presets": [
+            "EnergyTensorDP",
+            "ManualPoints"
+          ],
+          "description": "EnergyTensorDP: 结构张量能量场自适应寻径; ManualPoints: 外部控制点拟合"
+        },
+        {
+          "name": "control_points",
+          "display_name": "引导点/控制点 (可选)",
+          "intrinsic_type": "String",
+          "group": "控制点与几何",
+          "default_type": "String",
+          "default_value": "",
+          "presets": [],
+          "description": "支持输入起点/终点或预设点列，如 [[10, 50], [400, 65]]"
+        },
+        {
+          "name": "band_half_width",
+          "display_name": "展开半带宽 (px)",
+          "intrinsic_type": "Integer",
+          "required": true,
+          "group": "采样参数",
+          "default_type": "Number",
+          "default_value": "40",
+          "presets": [
+            "25",
+            "40",
+            "60",
+            "80"
+          ],
+          "description": "沿中心线法向单侧采样的半宽度（展开后总高度为 2 * band_half_width）"
+        },
+        {
+          "name": "sample_step",
+          "display_name": "采样步长 (px)",
+          "intrinsic_type": "Integer",
+          "group": "采样参数",
+          "default_type": "Number",
+          "default_value": "1.0",
+          "presets": [
+            "0.5",
+            "1.0",
+            "2.0"
+          ],
+          "description": "沿样条曲线弧长参数方向的等距步长 (推荐 1.0)"
+        }
+      ],
+      "output_type": "Image",
+      "output_variables": [
+        {
+          "name": "last_vision_status",
+          "type": "boolean",
+          "description": "条带展开算法是否成功 (true/false)"
+        },
+        {
+          "name": "last_vision_elapsed_ms",
+          "type": "real",
+          "description": "条带展开算法耗时 (ms)"
+        },
+        {
+          "name": "last_coord_mapping",
+          "type": "string",
+          "description": "极坐标/切线空间展开列到原图浮点坐标与法向的反算映射矩阵 (JSON)"
+        }
+      ],
+      "aliases": [
+        "沿线条带展开",
+        "缝线展开",
+        "胶路展开",
+        "样条平铺",
+        "沿線條帶展開",
+        "縫線展開",
+        "膠路展開",
+        "ribbon unroll",
+        "spline unroll",
+        "seam flattening",
+        "リボン展開",
+        "縫い目展開",
+        "리본 전개",
+        "봉제선 전개",
+        "Bandentfaltung",
+        "Déroulement de ruban"
+      ]
+    },
+    {
+      "tag": "HomographyWarp",
+      "display_name": "单应性透视重投影 (HomographyWarp)",
+      "icon": "📐",
+      "platforms": "All",
+      "description": "基于 Hartley 归一化 DLT 与 3x3 单应性矩阵对副视角图像进行亚像素级透视重采样与坐标透视配准，生成对齐图与有效区域掩码",
+      "keywords": [
+        "homography",
+        "warp",
+        "perspective",
+        "单应性矩阵",
+        "透视重投影",
+        "视差对齐",
+        "reprojection",
+        "配准校正",
+        "多视角对齐",
+        "亚像素重采样"
+      ],
+      "fields": [
+        {
+          "name": "image",
+          "display_name": "输入视角图像",
+          "intrinsic_type": "Path",
+          "group": "输入图像",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "待进行透视重校正的副视角图像路径或变量"
+        },
+        {
+          "name": "homography_matrix",
+          "display_name": "3x3 单应性矩阵",
+          "intrinsic_type": "String",
+          "group": "变换参数",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "可选 3x3 透视变换矩阵 JSON，例如 [[1,0,0],[0,1,0],[0,0,1]]"
+        },
+        {
+          "name": "points_src",
+          "display_name": "源图像 4 控制点",
+          "intrinsic_type": "String",
+          "group": "变换参数",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "源图像中的 4 个配准控制点 JSON，例如 [[10,10],[100,10],[100,100],[10,100]]"
+        },
+        {
+          "name": "points_dst",
+          "display_name": "目标画布 4 控制点",
+          "intrinsic_type": "String",
+          "group": "变换参数",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "目标画布中的 4 个对应控制点 JSON"
+        },
+        {
+          "name": "target_width",
+          "display_name": "目标画布宽度",
+          "intrinsic_type": "Integer",
+          "group": "输出控制",
+          "default_type": "number",
+          "default_value": "0",
+          "presets": [
+            "0"
+          ],
+          "description": "重采样目标画布宽度（0 表示自动保持与原图一致）"
+        },
+        {
+          "name": "target_height",
+          "display_name": "目标画布高度",
+          "intrinsic_type": "Integer",
+          "group": "输出控制",
+          "default_type": "number",
+          "default_value": "0",
+          "presets": [
+            "0"
+          ],
+          "description": "重采样目标画布高度（0 表示自动保持与原图一致）"
+        },
+        {
+          "name": "output_path",
+          "display_name": "结果保存路径",
+          "intrinsic_type": "Path",
+          "group": "输出控制",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "可选对齐图保存文件路径"
+        }
+      ],
+      "output_type": "Image",
+      "output_variables": [
+        {
+          "name": "last_warped_image",
+          "type": "Image",
+          "description": "透视重投影配准后的输出图像"
+        },
+        {
+          "name": "valid_mask",
+          "type": "Image",
+          "description": "透视变换的有效区域布尔掩码（过滤黑边填充）"
+        },
+        {
+          "name": "homography_matrix",
+          "type": "string",
+          "description": "透视变换使用的 3x3 单应性矩阵 JSON"
+        }
+      ],
+      "aliases": [
+        "单应性透视重投影",
+        "透视变换",
+        "单应性对齐",
+        "單應性透視重投影",
+        "透視變換",
+        "homography warp",
+        "perspective transformation",
+        "cross view alignment",
+        "ホモグラフィ変換",
+        "透视投影変換",
+        "호모그래피 변환",
+        "투시 투영 변환",
+        "Homographie-Transformation",
+        "Perspektivische Entzerrung",
+        "transformation d'homographie",
+        "reprojection perspective"
+      ]
+    },
+    {
+      "tag": "CrossViewCheck",
+      "display_name": "多视角交叉校验 (CrossViewCheck)",
+      "icon": "👁",
+      "platforms": "All",
+      "description": "解耦多视角切片中的光度高光/阴影与结构性实体缺陷：对单向高光静默放行，对实体结构异常提示移交第二/三道，实现零漏检防线",
+      "keywords": [
+        "cross_view",
+        "parallax",
+        "disparity",
+        "多视角校验",
+        "光影消除",
+        "零漏检",
+        "specular",
+        "shadow",
+        "lighting_artifact",
+        "视角交叉",
+        "高光放行",
+        "结构缺陷"
+      ],
+      "fields": [
+        {
+          "name": "primary_image",
+          "display_name": "主视角切片图像",
+          "intrinsic_type": "Path",
+          "group": "输入图像",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "主视角待检测样本切片"
+        },
+        {
+          "name": "warped_secondary_image",
+          "display_name": "配准后副视角切片",
+          "intrinsic_type": "Path",
+          "group": "输入图像",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "经 HomographyWarp 重投影对齐后的副视角切片"
+        },
+        {
+          "name": "valid_mask",
+          "display_name": "有效像素对齐掩码",
+          "intrinsic_type": "Path",
+          "group": "输入图像",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "透视变换输出的有效区域掩码（过滤黑边 padding）"
+        },
+        {
+          "name": "diff_threshold",
+          "display_name": "像素容差阈值",
+          "intrinsic_type": "Integer",
+          "group": "判定阈值",
+          "default_type": "number",
+          "default_value": "20",
+          "presets": [
+            "15",
+            "20",
+            "25"
+          ],
+          "description": "触发视差比较的灰度绝对差值门槛"
+        },
+        {
+          "name": "luminance_decay_threshold",
+          "display_name": "高光衰减门槛",
+          "intrinsic_type": "Real",
+          "group": "判定阈值",
+          "default_type": "number",
+          "default_value": "0.35",
+          "presets": [
+            "0.25",
+            "0.35",
+            "0.45"
+          ],
+          "description": "判定为方向性高光所需的副视角亮度衰减比例"
+        },
+        {
+          "name": "gradient_corr_threshold",
+          "display_name": "梯度相关性门槛",
+          "intrinsic_type": "Real",
+          "group": "判定阈值",
+          "default_type": "number",
+          "default_value": "0.65",
+          "presets": [
+            "0.55",
+            "0.65",
+            "0.75"
+          ],
+          "description": "判定为实体边缘所需的结构梯度相关系数门槛"
+        },
+        {
+          "name": "min_defect_area",
+          "display_name": "最小缺陷连通域面积",
+          "intrinsic_type": "Integer",
+          "group": "判定阈值",
+          "default_type": "number",
+          "default_value": "4",
+          "presets": [
+            "2",
+            "4",
+            "8",
+            "16"
+          ],
+          "description": "判定为真实实体缺陷的最小连通域像素数"
+        },
+        {
+          "name": "output_diff_path",
+          "display_name": "差异掩码输出路径",
+          "intrinsic_type": "Path",
+          "group": "输出控制",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "可选差分高亮标注结果保存路径"
+        }
+      ],
+      "output_type": "Image",
+      "output_variables": [
+        {
+          "name": "silent_pass",
+          "type": "boolean",
+          "description": "第一道交叉校验是否静默放行 (true 为伪缺陷放行，false 为需要进一步复核)"
+        },
+        {
+          "name": "is_lighting_artifact",
+          "type": "boolean",
+          "description": "是否为单纯的方向性高光或单侧阴影干扰 (true/false)"
+        },
+        {
+          "name": "has_physical_defect",
+          "type": "boolean",
+          "description": "是否存在两视角一致的实体结构性缺陷 (true/false)"
+        },
+        {
+          "name": "cross_view_result_json",
+          "type": "string",
+          "description": "多视角校验的结构化判定详情 (JSON)"
+        }
+      ],
+      "aliases": [
+        "多视角交叉校验",
+        "光影消除校验",
+        "多视角视差对比",
+        "多視角交叉校驗",
+        "光影消除校驗",
+        "cross view check",
+        "specular highlight elimination",
+        "parallax verification",
+        "多視角クロスチェック",
+        "反射光ノイズ除去",
+        "다각도 검증",
+        "반사광 노이즈 제거",
+        "Mehrwinkel-Prüfung",
+        "Glanzlicht-Eliminierung",
+        "vérification multi-vue",
+        "élimination des reflets"
+      ]
     }
   ]
 }

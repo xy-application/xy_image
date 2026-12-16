@@ -1,75 +1,89 @@
 {
-  "name": "找圖與影像辨識 (Image & Vision)",
-  "description": "提供螢幕找圖、多點找色、擷取像素顏色、圖片裁剪旋轉、表格網格分割與影像相似度比對等功能",
-  "group": "影像處理",
+  "name": "找圖與圖像識別 (Image & Vision)",
+  "description": "提供螢幕找圖、多點找色、姿態跟隨、亞像素邊緣、尺寸公差測量、表格網格分割與圖像比對等功能",
+  "group": "圖像處理",
   "actions": {
+    "BarcodeRecognition": {
+      "display_name": "增強型條碼二維碼識別 (BarcodeRecognition)",
+      "description": "基於 rxing 工業級解碼引擎，解決小面積、傾斜形變與模糊場景下的條碼與二維碼讀取分析"
+    },
     "BlobAnalysis": {
       "display_name": "連通域與斑點分析 (BlobAnalysis)",
-      "description": "分析圖片中的獨立圖形區塊，計算大小、位置和數量，常用於目標統計與標記"
+      "description": "分析圖片中的獨立圖形塊，計算大小、位置和數量，常用於目標統計與標記"
     },
-    "CropImage": {
-      "display_name": "影像精確裁剪 (CropImage)",
-      "description": "截取圖片中的指定矩形局部區域，生成一張新的小圖"
+    "CalibrationMatrix": {
+      "display_name": "相機標定矩陣 (CalibrationMatrix)",
+      "description": "求解並生成包含相機物理比例尺（mm/pixel）與畸變係數的結構化標定矩陣"
     },
-    "CvtColor": {
-      "display_name": "色彩空間轉換 (CvtColor)",
-      "description": "轉換圖片的色彩模式（如彩色轉黑白灰度、HSV、RGB轉換等）"
+    "DetectEdge": {
+      "display_name": "高精邊緣檢測與輪廓提取 (DetectEdge)",
+      "description": "單節點支援 Canny 滯後門限、0.05px 亞像素導數插值與幾何輪廓追蹤與過濾提取通道"
     },
     "FindColor": {
-      "display_name": "區域找色與色塊定位 (FindColor)",
-      "description": "在螢幕或圖片中尋找指定顏色的像素或色塊位置"
+      "display_name": "區域找色與色彩感知 (FindColor)",
+      "description": "在螢幕或圖片中尋找指定顏色的像素/色塊、多點拓撲或檢驗像素吸色"
     },
-    "FindContours": {
-      "display_name": "輪廓擷取與多維過濾 (FindContours)",
-      "description": "擷取黑白圖片中的物體輪廓邊緣，取得物體的中心位置與大小"
-    },
-    "FindMultiColor": {
-      "display_name": "多點錨點找色 (FindMultiColor)",
-      "description": "透過比對多個固定相對位置的顏色點來精準定位目標，抗干擾能力極強"
-    },
-    "GetPixelColor": {
-      "display_name": "像素拾色與狀態判定 (GetPixelColor)",
-      "description": "取得螢幕或圖片上指定座標點的顏色值，可快速判斷按鈕或指示燈狀態"
-    },
-    "ImageBlur": {
-      "display_name": "影像平滑降噪 (ImageBlur)",
-      "description": "對圖片進行平滑模糊去噪處理，消除噪點干擾"
+    "FindShape": {
+      "display_name": "幾何形狀識別與定位 (FindShape)",
+      "description": "基於霍夫空間與拓撲幾何分類，精準識別圖片中的圓形、直線、矩形及多邊形，並返回質心中心坐標與外接輪廓框"
     },
     "ImageComparison": {
-      "display_name": "影像比對與變動分析 (ImageComparison)",
+      "display_name": "圖像比對與變動分析 (ImageComparison)",
       "description": "比對兩張圖片是否相同，計算相似度百分比並標出變動區域"
     },
-    "ImageInRange": {
-      "display_name": "色彩區間遮罩擷取 (ImageInRange)",
-      "description": "設定顏色上下限閾值，擷取出符合顏色範圍的目標黑白遮罩圖"
-    },
-    "ImageMorphology": {
-      "display_name": "形態學操作 (ImageMorphology)",
-      "description": "執行膨脹、侵蝕、開運算、閉運算等操作，斷開沾黏或填補孔洞"
-    },
-    "ImageRotate": {
-      "display_name": "影像旋轉與翻轉 (ImageRotate)",
-      "description": "支援圖片任意角度旋轉，或水平翻轉、垂直鏡像"
-    },
-    "ImageThreshold": {
-      "display_name": "智慧影像二值化 (ImageThreshold)",
-      "description": "將彩色或灰階圖片轉為純黑白二值圖（支援 Otsu 大津演算法與自適應閾值）"
+    "ImagePreprocess": {
+      "display_name": "圖像自適應預處理通道 (ImagePreprocess)",
+      "description": "單節點完成色彩區間過濾、灰度轉換、平滑降噪、智能二值化與形態學開閉運算的鏈式預處理管道",
+      "presets": {
+        "defect_guided_filter": "通用高頻瑕疵提取 (引導濾波差分)",
+        "flexible_fabric_illumination_norm": "柔性織物波浪陰影與暗角消除 (金字塔平場+切片去均值)",
+        "flat_field_vignetting_correction": "光學鏡頭四周暗角均衡校正 (金字塔平場)",
+        "smooth_gaussian_blur": "平面織物平整走線與連續邊緣提取 (高斯濾波)",
+        "hole_diff_morphology": "深色面料暗疵與孔洞檢測 (形態學差分)",
+        "specular_structure_tensor": "純色曲面反光提邊 (結構張量)",
+        "sparse_low_rank_rpca": "微小高頻瑕疵提取 (低秩稀疏分解)",
+        "custom": "自定義"
+      }
     },
     "MatchTemplate": {
-      "display_name": "範本比對定位 (MatchTemplate)",
-      "description": "在螢幕或大圖中尋找指定的小圖示位置，支援設定相似度閾值"
+      "display_name": "模板匹配定位 (MatchTemplate)",
+      "description": "在螢幕或大圖中尋找指定小圖所在的位置，精準返回匹配中心坐標"
     },
-    "ResizeImage": {
-      "display_name": "影像尺寸縮放 (ResizeImage)",
-      "description": "按固定寬高或等比例放大縮小圖片尺寸"
-    },
-    "ShapeRecognition": {
-      "display_name": "幾何形狀辨識與比對 (ShapeRecognition)",
-      "description": "自動辨識影像中的多邊形、圓形、三角形或矩形形狀"
+    "MeasureDimension": {
+      "display_name": "尺寸與公差測量 (MeasureDimension)",
+      "description": "精確測量點線距離、線線夾角與圓度公差，換算真實物理毫米值，並進行 OK/NG 工業公差判定"
     },
     "TableGridDetect": {
-      "display_name": "表格網格檢測與儲存格擷取 (TableGridDetect)",
-      "description": "檢測圖片中的表格橫豎線與網格結構，自動切分出各個儲存格區域"
+      "display_name": "表格網格檢測與單元格提取 (TableGridDetect)",
+      "description": "自動提取圖片中的橫線縱線，將表格精準分割為單元格坐標"
+    },
+    "CropImage": {
+      "display_name": "圖像裁剪 (CropImage)",
+      "description": "基於指定 ROI 坐標或中心錨點對圖像進行精確裁剪，支援姿態跟隨偏移與越界安全保護"
+    },
+    "ResizeImage": {
+      "display_name": "圖像縮放 (ResizeImage)",
+      "description": "對圖像解析度或比例因子進行按需縮放，支援保持長寬比與雙線性/近鄰/Lanczos3 重採樣"
+    },
+    "RotateImage": {
+      "display_name": "旋轉與鏡像 (RotateImage)",
+      "description": "對圖像進行順時針正交旋轉（0°/90°/180°/270°）及水平/垂直鏡像翻轉"
+    },
+    "UndistortImage": {
+      "display_name": "圖像解畸變 (UndistortImage)",
+      "description": "根據相機內參矩陣與畸變係數對圖像進行鏡頭畸變消除與雙線性重採樣矯正"
+    },
+    "RibbonUnroll": {
+      "display_name": "沿線條帶展開 (RibbonUnroll)",
+      "description": "基於結構張量與能量場追蹤彎曲縫線/膠路軌跡，並沿弧長嚴格等距展開為平直矩形條帶"
+    },
+    "HomographyWarp": {
+      "display_name": "單應性透視重投影 (HomographyWarp)",
+      "description": "基於 Hartley 歸一化 DLT 與 3x3 單應性矩陣對副視角圖像進行亞像素級透視重採樣與座標透視配準，生成對齊圖與有效區域掩碼"
+    },
+    "CrossViewCheck": {
+      "display_name": "多視角交叉校驗 (CrossViewCheck)",
+      "description": "解耦多視角切片中的光度高光/陰影與結構性實體缺陷：對單向高光靜默放行，對實體結構異常提示移交第二/三道，實現零漏檢防線"
     }
   }
 }

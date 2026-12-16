@@ -1,75 +1,89 @@
 {
-  "name": "画像検索＆ビジョン認識 (Image & Vision)",
-  "description": "画面上の画像検索、複数点色検索、ピクセル色抽出、画像切り抜き、輪郭分析機能を提供します",
-  "group": "画像認識・処理",
+  "name": "画像検索・マシンビジョン (Image & Vision)",
+  "description": "画面テンプレートマッチング、複数色検索、姿勢追従、サブピクセルエッジ抽出、寸法測定、表グリッド検出機能を提供",
+  "group": "画像処理",
   "actions": {
+    "BarcodeRecognition": {
+      "display_name": "高精度バーコード・QRコード認識 (BarcodeRecognition)",
+      "description": "産業用rxingエンジンにより画像や画面上の1DバーコードおよびQRコードを読み取り（傾き・かすれ対応）"
+    },
     "BlobAnalysis": {
-      "display_name": "連結成分・ブロブ解析",
-      "description": "画像内の独立した図形ブロックを解析し、サイズ、位置、個数を算出します"
+      "display_name": "ブロブ・連結成分解析 (BlobAnalysis)",
+      "description": "独立した図形領域を解析し、面積、重心、バウンディングボックス、個数を算出"
     },
-    "CropImage": {
-      "display_name": "画像トリミング",
-      "description": "指定した矩形領域を画像から切り抜き、新しい画像を生成します"
+    "CalibrationMatrix": {
+      "display_name": "カメラキャリブレーション行列 (CalibrationMatrix)",
+      "description": "物理スケール（mm/pixel）および歪み係数を含む構造化キャリブレーション行列を生成"
     },
-    "CvtColor": {
-      "display_name": "色空間変換",
-      "description": "画像のカラーフォーマット（RGB、グレースケール、HSVなど）を変換します"
+    "DetectEdge": {
+      "display_name": "エッジ検出・輪郭抽出 (DetectEdge)",
+      "description": "Cannyヒステリシス閾値、0.05pxサブピクセル補間、幾何学的輪郭追跡に対応した高精度エッジ検出"
     },
     "FindColor": {
-      "display_name": "色検索・色ブロック位置特定",
-      "description": "画面または画像内で指定された色や色ブロックの位置を検索します"
+      "display_name": "色・カラーブロック検索 (FindColor)",
+      "description": "指定色ピクセル、カラーブロック重心、複数点カラーアンカートポロジーまたはピクセル色検証"
     },
-    "FindContours": {
-      "display_name": "輪郭抽出・フィルタリング",
-      "description": "二値化画像から物体の輪郭エッジを抽出し、中心位置やサイズを取得します"
-    },
-    "FindMultiColor": {
-      "display_name": "複数点アンカー色検索",
-      "description": "複数の相対座標の色情報を照合し、ノイズに強い高精度なターゲット特定を行います"
-    },
-    "GetPixelColor": {
-      "display_name": "ピクセル色取得・判定",
-      "description": "画面または画像上の指定座標のRGBカラー値を取得し、状態を高速判定します"
-    },
-    "ImageBlur": {
-      "display_name": "画像平滑化・ノイズ低減",
-      "description": "ガウシアンブラー等を用いて画像のノイズや粗さを滑らかに低減します"
+    "FindShape": {
+      "display_name": "図形形状識別・位置特定 (FindShape)",
+      "description": "ハフ空間および位相幾何分類に基づき、円、直線、矩形、多角形を正確に認識"
     },
     "ImageComparison": {
-      "display_name": "画像差分・変化比較",
-      "description": "2つの画像を比較し、類似度のパーセンテージと変更領域を算出します"
+      "display_name": "画像比較・差分解析 (ImageComparison)",
+      "description": "2枚の画像を比較し、一致率（類似度）の算出および変動領域を強調表示"
     },
-    "ImageInRange": {
-      "display_name": "色範囲マスク抽出",
-      "description": "色の上限と下限を設定し、条件に一致する領域を二値マスクとして抽出します"
-    },
-    "ImageMorphology": {
-      "display_name": "モルフォロジー演算",
-      "description": "膨張、収縮、オープニング、クロージングなどのモルフォロジー処理を実行します"
-    },
-    "ImageRotate": {
-      "display_name": "画像回転・反転",
-      "description": "任意の角度での画像回転、水平反転、垂直反転を実行します"
-    },
-    "ImageThreshold": {
-      "display_name": "適応型・二値化処理",
-      "description": "Otsu法や適応的しきい値処理を用いて画像を白黒の二値画像に変換します"
+    "ImagePreprocess": {
+      "display_name": "適応型画像前処理パイプライン (ImagePreprocess)",
+      "description": "カラーフィルタ、グレースケール変換、ノイズ除去、2値化、モルフォロジー演算を統合した前処理",
+      "presets": {
+        "defect_guided_filter": "高周波欠陥抽出 (ガイドフィルタ差分)",
+        "flexible_fabric_illumination_norm": "柔軟織物の波状陰影および周辺減光補正 (ピラミッドフラットフィールド+タイル平均化)",
+        "flat_field_vignetting_correction": "光学レンズ周辺減光均等化補正 (ピラミッドフラットフィールド)",
+        "smooth_gaussian_blur": "滑らかな輪郭抽出 (ガウシアンフィルタ)",
+        "hole_diff_morphology": "暗点・ピンホール検出 (形態学差分)",
+        "specular_structure_tensor": "反射表面エッジ抽出 (構造テンソル)",
+        "sparse_low_rank_rpca": "微小高周波欠陥抽出 (低ランクスパース分解)",
+        "custom": "カスタム"
+      }
     },
     "MatchTemplate": {
-      "display_name": "テンプレートマッチング（画像検索）",
-      "description": "大画像や画面内から指定した小アイコン画像を相関マッチングで検索します"
+      "display_name": "テンプレートマッチング (MatchTemplate)",
+      "description": "NCCアルゴリズム、Alpha透過マスク、多尺度DPIスケーリング、姿勢追従対応のテンプレート一致検索"
     },
-    "ResizeImage": {
-      "display_name": "画像サイズ変更",
-      "description": "指定した幅・高さまたは比率に基づいて画像サイズを拡大・縮小します"
-    },
-    "ShapeRecognition": {
-      "display_name": "幾何形状認識・照合",
-      "description": "画像内の円、四角形、三角形、多角形などの幾何学図形を自動識別します"
+    "MeasureDimension": {
+      "display_name": "寸法・公差測定 (MeasureDimension)",
+      "description": "距離、角度、真円度公差を精密測定し、ミリメートル換算およびOK/NG判定を出力"
     },
     "TableGridDetect": {
-      "display_name": "表グリッド検出・セル分割",
-      "description": "画像内の罫線を検出し、表の格子構造から各セル領域を自動分割します"
+      "display_name": "表グリッド検出・セル分割 (TableGridDetect)",
+      "description": "表の罫線構造を検出し、OCRなしで自動的に個々のセル領域を分割取得"
+    },
+    "CropImage": {
+      "display_name": "画像トリミング (CropImage)",
+      "description": "指定ROI座標または中心アンカーに基づく高精度トリミングと境界保護および姿勢追従"
+    },
+    "ResizeImage": {
+      "display_name": "画像リサイズ (ResizeImage)",
+      "description": "画像解像度およびスケール因子の放縮、アスペクト比維持とバイリニア/近傍/Lanczos3補間"
+    },
+    "RotateImage": {
+      "display_name": "回転・反転 (RotateImage)",
+      "description": "直交回転（0°/90°/180°/270°）および水平・垂直の反転処理"
+    },
+    "UndistortImage": {
+      "display_name": "レンズ歪み補正 (UndistortImage)",
+      "description": "カメラキャリブレーション行列および歪み係数に基づきレンズの歪みを補正"
+    },
+    "RibbonUnroll": {
+      "display_name": "沿線リボン展開 (RibbonUnroll)",
+      "description": "構造テンソルエネルギー場に基づき曲線の縫い目や接着剤軌跡を追跡し、弧長に沿って等距離に直線矩形領域へ展開"
+    },
+    "HomographyWarp": {
+      "display_name": "ホモグラフィ透視再投影 (HomographyWarp)",
+      "description": "Hartley正規化DLTと3x3ホモグラフィ行列を使用してサブピクセル精度で視野像を再サンプリングし位置合わせします"
+    },
+    "CrossViewCheck": {
+      "display_name": "多視野クロスチェック (CrossViewCheck)",
+      "description": "反射光や単一の影ノイズと構造的欠陥を分離判定し、偽陽性をサイレント通過させて漏れなし安全ネットを実現します"
     }
   }
 }

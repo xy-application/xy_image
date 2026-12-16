@@ -1,75 +1,89 @@
 {
   "name": "Bildsuche & Computer Vision (Image & Vision)",
-  "description": "Bietet Bildschirm-Vorlagenabgleich, Mehrpunkt-Farbsuche, Pixelextraktion und Konturanalyse",
-  "group": "Bild- & Bildverarbeitung",
+  "description": "Bietet Vorlagenabgleich, Mehrfarbensuche, Ausrichtungsverfolgung, Subpixel-Kanten, Dimensionsmessung, Tabellengitter-Erkennung und Bildvergleich",
+  "group": "Bildverarbeitung",
   "actions": {
+    "BarcodeRecognition": {
+      "display_name": "Erweiterte Barcode & QR-Code-Erkennung (BarcodeRecognition)",
+      "description": "Erkennt 1D-Barcodes und QR-Codes auf Bildern oder dem Bildschirm mit industrieller rxing-Engine selbst bei kleinen oder verzerrten Bildern"
+    },
     "BlobAnalysis": {
-      "display_name": "Blob- & Zusammenhangskomponenten-Analyse",
-      "description": "Analysiert isolierte Bildbereiche nach Fläche, Position und Anzahl"
+      "display_name": "Blob- & Zusammenhangskomponenten-Analyse (BlobAnalysis)",
+      "description": "Analysiert isolierte Grafikblobs, berechnet Fläche, Schwerpunkte, Begrenzungskasten und Anzahl für Zählung und Defekterkennung"
     },
-    "CropImage": {
-      "display_name": "Bild zuschneiden",
-      "description": "Schneidet einen bestimmten rechteckigen Bereich aus einem Bild aus"
+    "CalibrationMatrix": {
+      "display_name": "Kamerakalibrierungsmatrix (CalibrationMatrix)",
+      "description": "Erstellt eine Kalibrierungsmatrix mit physikalischem Maßstab (mm/Pixel) und Verzerrungsparametern"
     },
-    "CvtColor": {
-      "display_name": "Farbraum konvertieren",
-      "description": "Konvertiert Farbräume von Bildern (z. B. RGB zu Graustufen, HSV)"
+    "DetectEdge": {
+      "display_name": "Kantenerkennung & Konturextraktion (DetectEdge)",
+      "description": "Hochpräziser Kantenkanal mit Canny-Schwellenwert, 0,05px Subpixel-Interpolation und geometrischer Konturverfolgung"
     },
     "FindColor": {
-      "display_name": "Farbe suchen & Farbbereich lokalisieren",
-      "description": "Findet Pixel-Koordinaten bestimmter Farben oder Farbbereiche"
+      "display_name": "Farbsuche & Farbwahrnehmung (FindColor)",
+      "description": "Findet Pixelkoordinaten oder Farbfelder einer bestimmten Farbe, Mehrpunkt-Farbtopologie oder Pixelfarbprüfung"
     },
-    "FindContours": {
-      "display_name": "Konturen finden & filtern",
-      "description": "Extrahiert Objektkonturen aus Binärbildern und berechnet Fläche und Mittelpunkt"
-    },
-    "FindMultiColor": {
-      "display_name": "Mehrpunkt-Ankerfarbsuche",
-      "description": "Präzise Zielerkennung durch Abgleich mehrerer relativer Farb-Ankerpunkte"
-    },
-    "GetPixelColor": {
-      "display_name": "Pixelfarbe ermitteln",
-      "description": "Ermittelt den RGB-Farbwert an bestimmten Koordinaten zur Statusprüfung"
-    },
-    "ImageBlur": {
-      "display_name": "Bild glätten & Rauschen reduzieren",
-      "description": "Wendet Glättungsfilter an, um Rauschen und Störpunkte zu entfernen"
+    "FindShape": {
+      "display_name": "Formerkennung & Lokalisierung (FindShape)",
+      "description": "Erkennt Kreise, Linien, Rechtecke und Vielecke mittels Hough-Raum und topologischer Klassifizierung"
     },
     "ImageComparison": {
-      "display_name": "Bildvergleich & Differenzanalyse",
-      "description": "Vergleicht zwei Bilder, berechnet die Ähnlichkeit und markiert Änderungen"
+      "display_name": "Bildvergleich & Abweichungsanalyse (ImageComparison)",
+      "description": "Vergleicht zwei Bilder, berechnet Ähnlichkeiten und hebt geänderte Bereiche hervor"
     },
-    "ImageInRange": {
-      "display_name": "Farbbereichsmasken-Extraktion",
-      "description": "Extrahiert Binärmasken anhand oberer und unterer Farbschwellenwerte"
-    },
-    "ImageMorphology": {
-      "display_name": "Morphologische Operationen",
-      "description": "Führt Dilatation, Erosion, Öffnung oder Schließung auf Binärbildern aus"
-    },
-    "ImageRotate": {
-      "display_name": "Bild drehen & spiegeln",
-      "description": "Dreht Bilder um beliebige Winkel oder spiegelt horizontal/vertikal"
-    },
-    "ImageThreshold": {
-      "display_name": "Schwellenwert- & Binärisierungsfilter",
-      "description": "Konvertiert Bilder in Schwarz-Weiß über adaptive Schwellenwerte oder Otsu"
+    "ImagePreprocess": {
+      "display_name": "Adaptiver Bildvorverarbeitungskanal (ImagePreprocess)",
+      "description": "Verarbeitungskette mit Farbfilterung, Graustufenkonvertierung, Glättung, Binarisierung und Morphologie",
+      "presets": {
+        "defect_guided_filter": "Hochfrequenz-Defektextraktion (Geführter Filter)",
+        "flexible_fabric_illumination_norm": "Beseitigung von Stoffwellenschatten und Vignettierung (Pyramiden-Flat-Field + Kachelmittelwert)",
+        "flat_field_vignetting_correction": "Linsenvignettierungs-Ausgleichskorrektur (Pyramiden-Flat-Field)",
+        "smooth_gaussian_blur": "Glatte Konturextraktion (Gauß-Filter)",
+        "hole_diff_morphology": "Dunkelfleck- & Locherkennung (Morphologische Diff)",
+        "specular_structure_tensor": "Glanzflächen-Kantenextraktion (Strukturtensor)",
+        "sparse_low_rank_rpca": "Hochfrequenz-Makelerextraktion (RPCA)",
+        "custom": "Benutzerdefiniert"
+      }
     },
     "MatchTemplate": {
-      "display_name": "Vorlagenabgleich (Bild finden)",
-      "description": "Sucht ein Vorlagen-Bild auf dem Bildschirm oder in einem größeren Bild"
+      "display_name": "Vorlagenabgleich (MatchTemplate)",
+      "description": "Sucht ein Vorlagenbild mittels NCC-Algorithmus, Alpha-Maskierung, DPI-Skalierung und Ausrichtungsverfolgung"
     },
-    "ResizeImage": {
-      "display_name": "Bildgröße ändern",
-      "description": "Skaliert Bildabmessungen absolut oder proportional"
-    },
-    "ShapeRecognition": {
-      "display_name": "Formerkennung & -abgleich",
-      "description": "Erkennt automatisch Kreise, Rechtecke, Dreiecke oder Polygone"
+    "MeasureDimension": {
+      "display_name": "Muster-Messung & Toleranzprüfung (MeasureDimension)",
+      "description": "Misst Distanzen, Winkel und Rundheit in Millimetern mit OK/NG-Toleranzprüfung"
     },
     "TableGridDetect": {
-      "display_name": "Tabellengitter- & Zellenerkennung",
-      "description": "Erkennt Tabellenlinien und Gitterstrukturen, um einzelne Zellen zu segmentieren"
+      "display_name": "Tabellengitter & Zellenerkennung (TableGridDetect)",
+      "description": "Erkennt Gitterlinien und unterteilt Tabellenzellen ohne OCR"
+    },
+    "CropImage": {
+      "display_name": "Bild zuschneiden (CropImage)",
+      "description": "Präziser ROI-Bildzuschnitt mit Begrenzungsschutz und optionaler Posenausrichtungsverfolgung"
+    },
+    "ResizeImage": {
+      "display_name": "Bild skalieren (ResizeImage)",
+      "description": "Skaliert Bildauflösung oder Skalierungsfaktor mit Bilinear-, Nearest- oder Lanczos3-Abtastung"
+    },
+    "RotateImage": {
+      "display_name": "Drehung & Spiegelung (RotateImage)",
+      "description": "Orthogonale Bilddrehung (0°, 90°, 180°, 270°) und horizontale oder vertikale Spiegelung"
+    },
+    "UndistortImage": {
+      "display_name": "Objektivverzerrung korrigieren (UndistortImage)",
+      "description": "Korrigiert Objektivverzerrungen basierend auf der Kamerakalibrierungsmatrix"
+    },
+    "RibbonUnroll": {
+      "display_name": "Bandentfaltung entlang Linie (RibbonUnroll)",
+      "description": "Verfolgt geschwungene Naht- oder Klebebahnstrukturen mittels Struktur-Tensor-Energiefeldern und entfaltet sie entlang der Bogenlänge äquidistant in flache Rechteckstreifen"
+    },
+    "HomographyWarp": {
+      "display_name": "Homographie-Reprojektion (HomographyWarp)",
+      "description": "Subpixel-genaue perspektivische Ausrichtung und Neuabtastung mittels Hartley-normalisierter DLT und 3x3-Homographie-Matrix"
+    },
+    "CrossViewCheck": {
+      "display_name": "Mehrwinkel-Kreuzprüfung (CrossViewCheck)",
+      "description": "Entkopplung von Glanzlichtern und physischen Strukturdefekten mit asymmetrischer Sicherheitskontrolle"
     }
   }
 }

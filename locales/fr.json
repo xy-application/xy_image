@@ -1,75 +1,89 @@
 {
-  "name": "Recherche d'images & Vision par ordinateur (Image & Vision)",
-  "description": "Fournit la recherche d'images, détection de couleurs multipoints et analyse de contours",
-  "group": "Traitement d'images & vision",
+  "name": "Recherche d'Image & Vision Industrielle (Image & Vision)",
+  "description": "Propose la recherche d'images, la recherche de couleurs multi-points, le suivi de pose, la détection de bords sous-pixel et le contrôle de tolérances",
+  "group": "Traitement d'Image",
   "actions": {
+    "BarcodeRecognition": {
+      "display_name": "Reconnaissance de Code-Barres & Code QR (BarcodeRecognition)",
+      "description": "Reconnaît les codes QR et codes-barres 1D sur image ou écran avec le moteur rxing, même flous ou inclinés"
+    },
     "BlobAnalysis": {
-      "display_name": "Analyse de blobs & composantes connexes",
-      "description": "Analyse les blocs graphiques isolés, calcule leur taille, position et nombre"
+      "display_name": "Analyse de Blobs & Composantes Connexes (BlobAnalysis)",
+      "description": "Analyse les blocs graphiques isolés, calcule les surfaces, centroïdes, boîtes englobantes et décomptes"
     },
-    "CropImage": {
-      "display_name": "Rogner l'image",
-      "description": "Découpe une zone rectangulaire définie dans une nouvelle image"
+    "CalibrationMatrix": {
+      "display_name": "Matrice de Calibrage Caméra (CalibrationMatrix)",
+      "description": "Calcule et génère la matrice de calibrage caméra avec échelle physique (mm/pixel) et distorsion"
     },
-    "CvtColor": {
-      "display_name": "Convertir l'espace colorimétrique",
-      "description": "Convertit l'espace colorimétrique d'une image (ex. RGB vers Niveaux de gris)"
+    "DetectEdge": {
+      "display_name": "Détection de Bords & Extraction de Contours (DetectEdge)",
+      "description": "Canal de détection de bords haute précision avec Canny, interpolation sous-pixel 0,05px et suivi de contours"
     },
     "FindColor": {
-      "display_name": "Recherche de couleur / bloc",
-      "description": "Localise les coordonnées d'une couleur spécifique ou d'une plage de couleurs"
+      "display_name": "Recherche de Couleur & Perception Colorimétrique (FindColor)",
+      "description": "Localise les coordonnées de pixels ou blocs colorés, topologie multicolore ou vérification de couleur de pixel"
     },
-    "FindContours": {
-      "display_name": "Détection & filtrage de contours",
-      "description": "Extrait les contours d'objets sur images binaires et calcule leur centre"
-    },
-    "FindMultiColor": {
-      "display_name": "Recherche de couleurs multipoints",
-      "description": "Localisation très précise par comparaison de plusieurs points de couleur relatifs"
-    },
-    "GetPixelColor": {
-      "display_name": "Obtenir la couleur du pixel",
-      "description": "Récupère la valeur RGB d'un pixel pour vérifier l'état d'un indicateur"
-    },
-    "ImageBlur": {
-      "display_name": "Floutage & Débruitage d'image",
-      "description": "Applique un flou gaussien pour éliminer le bruit sur l'image"
+    "FindShape": {
+      "display_name": "Reconnaissance & Localisation de Formes (FindShape)",
+      "description": "Identifie les cercles, lignes, rectangles et polygones via l'espace de Hough et la classification topologique"
     },
     "ImageComparison": {
-      "display_name": "Comparaison d'images & Diff",
-      "description": "Compare deux images, calcule le pourcentage de similarité et surligne les écarts"
+      "display_name": "Comparaison d'Images & Analyse de Différences (ImageComparison)",
+      "description": "Compare deux images, calcule le pourcentage de similarité visuelle et met en évidence les différences"
     },
-    "ImageInRange": {
-      "display_name": "Extraction de masque par plage de couleurs",
-      "description": "Extrait un masque binaire isolant les pixels dans la plage de couleurs définie"
-    },
-    "ImageMorphology": {
-      "display_name": "Opérations morphologiques",
-      "description": "Exécute des opérations de dilatation, érosion, ouverture ou fermeture"
-    },
-    "ImageRotate": {
-      "display_name": "Faire pivoter & retourner l'image",
-      "description": "Pivote l'image selon un angle quelconque ou applique un miroir"
-    },
-    "ImageThreshold": {
-      "display_name": "Seuillage & binarisation d'image",
-      "description": "Convertit l'image en noir et blanc pur par seuillage adaptatif ou Otsu"
+    "ImagePreprocess": {
+      "display_name": "Canal de Prétraitement d'Image Adaptatif (ImagePreprocess)",
+      "description": "Chaîne de prétraitement combinant filtrage de couleur, conversion niveaux de gris, flou, binarisation et morphologie",
+      "presets": {
+        "defect_guided_filter": "Extraction de Défauts Haute Fréquence (Filtre Guidé)",
+        "flexible_fabric_illumination_norm": "Suppression des ombres d'ondes et vignettage sur tissu flexible (Champ Plat Pyramidal + Norm Tuiles)",
+        "flat_field_vignetting_correction": "Correction d'équilibrage du vignettage d'objectif (Champ Plat Pyramidal)",
+        "smooth_gaussian_blur": "Extraction de Contours Lisses (Flou Gaussien)",
+        "hole_diff_morphology": "Détection de Taches Sombres & Trous (Diff Morphologique)",
+        "specular_structure_tensor": "Extraction de Bords Reflets (Tenseur de Structure)",
+        "sparse_low_rank_rpca": "Extraction de Défauts Fins (RPCA)",
+        "custom": "Personnalisé"
+      }
     },
     "MatchTemplate": {
-      "display_name": "Recherche par modèle (MatchTemplate)",
-      "description": "Recherche une image modèle sur l'écran ou dans une image plus grande"
+      "display_name": "Reconnaissance de Modèle (MatchTemplate)",
+      "description": "Recherche une image modèle avec l'algorithme NCC, masque Alpha, adaptation DPI et suivi de pose"
     },
-    "ResizeImage": {
-      "display_name": "Redimensionner l'image",
-      "description": "Redimensionne l'image selon des dimensions précises ou proportionnelles"
-    },
-    "ShapeRecognition": {
-      "display_name": "Reconnaissance de formes géométriques",
-      "description": "Détecte automatiquement les cercles, rectangles, triangles ou polygones"
+    "MeasureDimension": {
+      "display_name": "Mesure de Dimensions & Tolérances (MeasureDimension)",
+      "description": "Mesure les distances, angles et circularité en millimètres avec évaluation de tolérance OK/NG"
     },
     "TableGridDetect": {
-      "display_name": "Détection de grille & cellules de tableau",
-      "description": "Détecte les lignes du tableau pour segmenter les cellules"
+      "display_name": "Détection de Grille & Cellules de Tableau (TableGridDetect)",
+      "description": "Détecte la structure de grille et découpe les cellules d'un tableau sans OCR"
+    },
+    "CropImage": {
+      "display_name": "Rognage d'Image (CropImage)",
+      "description": "Rognage d'image ROI précis avec protection des limites et suivi de pose optionnel"
+    },
+    "ResizeImage": {
+      "display_name": "Redimensionnement d'Image (ResizeImage)",
+      "description": "Redimensionne la résolution ou le facteur d'échelle avec rééchantillonnage Bilinéaire, Plus Proche, ou Lanczos3"
+    },
+    "RotateImage": {
+      "display_name": "Rotation & Miroir (RotateImage)",
+      "description": "Rotation orthogonale d'image (0°, 90°, 180°, 270°) et miroir horizontal ou vertical"
+    },
+    "UndistortImage": {
+      "display_name": "Correction de Distorsion d'Objectif (UndistortImage)",
+      "description": "Corrige la distorsion de l'objectif selon la matrice de calibrage caméra"
+    },
+    "RibbonUnroll": {
+      "display_name": "Déroulement de Ruban Suivant Ligne (RibbonUnroll)",
+      "description": "Suit les trajectoires de coutures ou de colle par champs d'énergie de tenseur de structure et les déroule de manière équidistante le long de la longueur d'arc"
+    },
+    "HomographyWarp": {
+      "display_name": "Reprojection d'Homographie (HomographyWarp)",
+      "description": "Rééchantillonnage et alignement perspectif sous-pixel basé sur DLT normalisée de Hartley et matrice d'homographie 3x3"
+    },
+    "CrossViewCheck": {
+      "display_name": "Vérification Multi-Vue (CrossViewCheck)",
+      "description": "Découplage des reflets lumineux et des défauts structurels physiques avec contrôle de sécurité anti-omission"
     }
   }
 }
