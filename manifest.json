@@ -1,7 +1,7 @@
 {
   "plugin_id": "xy_image",
   "name": "找图与图像识别 (Image & Vision)",
-  "version": "0.56.0",
+  "version": "0.57.0",
   "group": "Image",
   "group_icon": "🖼",
   "description": "提供屏幕找图、多点找色、提取像素颜色、图片裁剪旋转、表格网格分割与图像相似度比对等功能",

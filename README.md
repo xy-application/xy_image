@@ -1,6 +1,6 @@
 # 🖼️ 官方计算机视觉与图像处理套件 (Computer Vision & Image Suite)
 
-[![Plugin Version](https://img.shields.io/badge/version-0.56.0-blue.svg)](manifest.json)
+[![Plugin Version](https://img.shields.io/badge/version-0.57.0-blue.svg)](manifest.json)
 [![Group](https://img.shields.io/badge/group-Image-teal.svg)](#)
 [![Platform](https://img.shields.io/badge/platform-All-green.svg)](#)
 [![License](https://img.shields.io/badge/license-Freeware-brightgreen.svg)](#)
